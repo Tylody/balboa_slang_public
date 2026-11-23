@@ -142,7 +142,7 @@ void project_constraints(uint tid : SV_DispatchThreadID,
     float3 n = plane.xyz;
 
     if (inv_masses[tid] > 0 && (n.x != 0 || n.y != 0 || n.z != 0)) {
-        float penetration = max(0.0,plane.w - dot(n,x)); // keep negative only
+        float penetration = max(0.0,plane.w - dot(n,x));
         x += n * penetration;
 
         float3 d_x = x - old_positions[tid];
@@ -151,7 +151,7 @@ void project_constraints(uint tid : SV_DispatchThreadID,
 
         if (penetration > 0 && tang_len > 1e-8) {
             if (tang_len <= static_friction * penetration) {
-                x -= tang;
+                x -= tang; // cancels out motion if still in static friction
             } else {
                 x -= (tang / tang_len) * min(kinetic_friction * penetration, tang_len);
             }
