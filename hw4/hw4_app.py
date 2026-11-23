@@ -92,9 +92,15 @@ def make_collider_mesh(planes, spheres,
         mesh_triangles = collision_mesh['triangles']
         red = np.array([0.7, 0.5, 0.5], dtype=np.float32)
         vns = collision_mesh['vertex_normals']
+        # Optional per-vertex colors (default: one uniform color)
+        vcs = collision_mesh.get('vertex_colors', None)
         for i, j, k in mesh_triangles:
             a, b, c = mesh_vertices[i], mesh_vertices[j], mesh_vertices[k]
-            triangle(a, b, c, vns[i], vns[j], vns[k], red)
+            if vcs is None:
+                color = red
+            else:
+                color = np.asarray(vcs[i], dtype=np.float32)
+            triangle(a, b, c, vns[i], vns[j], vns[k], color)
 
     return np.array(vertices, dtype=np.float32), \
            np.array(normals, dtype=np.float32), \
@@ -245,6 +251,8 @@ class HW4App:
         rasterizer = spy.RasterizerDesc({'cull_mode': spy.CullMode.none})
 
         self.show_particles = scene.get('show_particles', False)
+        # Optional cloth color (default: cyan)
+        self.cloth_color = scene.get('cloth_color', (0.25, 0.8, 0.8))
 
         def pipeline(vertex_name, fragment_name, topology):
             program = self.device.load_program(
@@ -352,6 +360,7 @@ class HW4App:
             cursor.find_field('triangles').write(self.triangles)
             cursor.find_field('cloth_grid_width').write(self.cloth_grid_size[0])
             cursor.find_field('cloth_grid_height').write(self.cloth_grid_size[1])
+            cursor.find_field('cloth_albedo').write(spy.float3(*self.cloth_color))
             render_pass.draw(spy.DrawArguments({
                 'vertex_count': 3 * self.num_triangles,
                 'instance_count': 1,

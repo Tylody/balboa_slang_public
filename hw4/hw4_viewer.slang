@@ -9,6 +9,7 @@ uniform float2 viewport_size;
 uniform float particle_radius;
 uniform int cloth_grid_width;
 uniform int cloth_grid_height;
+uniform float3 cloth_albedo;
 
 struct ParticleOutput {
     float4 position : SV_Position;
@@ -99,7 +100,7 @@ SurfaceOutput cloth_vertex_main(uint vid : SV_VertexID) {
     SurfaceOutput output;
     output.position = mul(MVP, float4(p, 1.0));
     output.normal = n;
-    output.albedo = float3(0.25, 0.8, 0.8);
+    output.albedo = cloth_albedo;
     return output;
 }
 
