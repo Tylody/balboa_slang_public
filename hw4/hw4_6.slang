@@ -63,6 +63,24 @@ ClosestPoint closest_point_triangle(
     return {q, float3(1.0 - wb - wc, wb, wc)};
 }
 
+struct sdf_res {
+    float3 n;
+    float d;
+}
+
+sdf_res sphere_sdf(float3 p, float3 c, float r) {
+    float d = length(p - c) - r;
+    float len = length(p-c);
+    float3 n = len > 1e-8 ? (p - c) / len : float3(0,1,0);
+    return sdf_res(n, d);
+}
+
+sdf_res plane_sdf(float3 p, float4 plane) {
+    float3 n = plane.xyz;
+    float d = dot(n, p) - plane.w;
+    return sdf_res(n, d);
+}
+
 
 [shader("compute")]
 [numthreads(64, 1, 1)]
@@ -86,4 +104,84 @@ void detect_collision(uint tid : SV_DispatchThreadID,
         return;
     }
     // TODO: HW 4.6. Your code below.
+
+    float3 x = positions[tid];
+    bool init_contact_plane = false;
+    sdf_res best_res;
+    contact_planes[tid] = float4(0);
+
+    for (int i = 0; i < num_spheres; i++) {
+        sdf_res res = sphere_sdf(x, spheres[i].xyz, spheres[i].w);
+        if (res.d < contact_margin + collision_distance && (!init_contact_plane || res.d < best_res.d)) {
+            best_res = res;
+            init_contact_plane = true;
+            contact_planes[tid] = float4(res.n, dot(res.n, spheres[i].xyz + res.n * spheres[i].w) + collision_distance);
+        }
+    }
+
+    for (int i = 0; i < num_planes; i++) {
+        sdf_res res = plane_sdf(x, planes[i]);
+        if (res.d < contact_margin + collision_distance && (!init_contact_plane || res.d < best_res.d)) {
+            best_res = res;
+            init_contact_plane = true;
+            contact_planes[tid] = float4(res.n, planes[i].w + collision_distance);
+        }
+    }
+
+    float best_tri_d = contact_margin + collision_distance;
+    int best_tri = -1;
+    ClosestPoint best_close_point;
+
+    int nodeInd = 0;
+    while (nodeInd >= 0 && nodeInd < (int)num_bvh_nodes) {
+        BVHNode node = bvh_nodes[nodeInd];
+
+        float boxDist = point_aabb_distance(x, node.bbox_min, node.bbox_max);
+        if (boxDist >= best_tri_d) {
+            nodeInd = node.next_index;
+            continue;
+        }
+
+        if (node.is_leaf) {
+            for (uint t = node.triangle_begin; t < node.triangle_end; t++) {
+                uint3 tri = mesh_triangles[t];
+                float3 p0 = mesh_vertices[tri.x];
+                float3 p1 = mesh_vertices[tri.y];
+                float3 p2 = mesh_vertices[tri.z];
+                ClosestPoint closePoint = closest_point_triangle(x, p0, p1, p2);
+
+                float3 p = closePoint.position;
+                float d = length(x - p);
+                if (d < best_tri_d) {
+                    best_tri_d = d;
+                    best_tri = t;
+                    best_close_point = closePoint;
+                }
+            }
+            nodeInd = node.next_index;
+        } else {
+            nodeInd += 1;
+        }
+
+    }
+
+    if (best_tri >= 0) {
+        uint3 tri = mesh_triangles[best_tri];
+        float3 p0 = mesh_vertices[tri.x];
+        float3 p1 = mesh_vertices[tri.y];
+        float3 p2 = mesh_vertices[tri.z];
+
+        float3 face_normal = normalize(cross(p1 - p0, p2 - p0));
+        float3 phong_normal = normalize(best_close_point.bary.x * mesh_vertex_normals[tri.x] + best_close_point.bary.y * mesh_vertex_normals[tri.y] + best_close_point.bary.z * mesh_vertex_normals[tri.z]);
+        if (dot(face_normal, phong_normal) < 0) face_normal = -1 * face_normal;
+
+        float w = dot(face_normal, best_close_point.position);
+        float distSigned = dot(face_normal, x) - w;
+
+        if (!init_contact_plane || distSigned < best_res.d) {
+            best_res = sdf_res(face_normal, distSigned);
+            init_contact_plane = true;
+            contact_planes[tid] = float4(face_normal, w + collision_distance);
+        }
+    }
 }
