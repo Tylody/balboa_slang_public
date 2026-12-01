@@ -39,5 +39,24 @@ void project_constraints(uint tid : SV_DispatchThreadID,
     // TODO: HW 4.4. Your code below.
     uint n;
     uint _;
+    neighbors.GetDimensions(n, _);
+
+    float3 correction = 0;
+    int count = 0;
+    CorrectionContext c = CorrectionContext(inv_masses, positions_in);
+
+    int start = row_ptr[tid];
+    int end = tid < num_particles -1 ? row_ptr[tid+1] : n;
+
+    for (int i=start; i<end; i++ ) {
+        correction += calculate_correction(tid, neighbors[i], neighbor_rest[i], c);
+        count++;
+    }
+    
+    if (count > 0 ) {
+        correction /= count;
+    }
+
+    positions_out[tid] = positions_in[tid] + correction;
     
 }
