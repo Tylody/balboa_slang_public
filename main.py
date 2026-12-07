@@ -3,6 +3,7 @@ import hw1
 import hw2
 import hw3
 import hw4
+import hw5
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
@@ -135,6 +136,12 @@ if __name__ == "__main__":
         p.add_argument('-duration', type=float, default=6.0)
         p.add_argument('-fps', type=int, default=30)
         p.set_defaults(func=func)
+
+    # HW 5 (final project):
+    p = subparsers.add_parser("5")
+    p.add_argument('scene')
+    p.add_argument('-time', type=float, default=0)
+    p.set_defaults(func=hw5.hw5)
 
     args = parser.parse_args()
     args.func(args)
