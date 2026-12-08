@@ -32,7 +32,8 @@ Texture2D<float> shadow_map;
 uniform float biasA;
 uniform float biasB;
 uniform int use_jitter;
-uniform float filter_radius;
+uniform float res_factor;
+uniform float min_size; 
 uniform int grid_n;
 
 [shader("vertex")]
@@ -75,21 +76,35 @@ float compare_texel(Texture2D<float> map, int map_size, float2 position, float z
 
 float visibility(Texture2D<float> map, ShadowView sv, float3 world_pos, uint2 pixel) {
 
+    float3 dp_dx = ddx(world_pos);
+    float3 dp_dy = ddy(world_pos);
+
+    float4 dq_dx = mul(sv.light_matrix, float4(dp_dx, 0));
+    float4 dq_dy = mul(sv.light_matrix, float4(dp_dy, 0));
+
+    float2 duv_dx = float2(0.5 * dq_dx.x, -0.5 * dq_dx.y);
+    float2 duv_dy = float2(0.5 * dq_dy.x, -0.5 * dq_dy.y);
+
+    float2 size = abs(duv_dx) + abs(duv_dy);
+
     float4 q = mul(sv.light_matrix, float4(world_pos, 1));
     float2 uv = float2(0.5 + 0.5 * q.x, 0.5 - 0.5 * q.y);
     float z = q.z;
 
     if (z < 0 || z > 1) return 1.0;
 
+    float2 half_width = size * sv.map_size * res_factor; // texels
+    half_width = float2(max(half_width.x, min_size), max(half_width.y, min_size));
+
     float2 center = uv * sv.map_size;
-    float cell = 2 * filter_radius / grid_n;
+    float2 cell = 2 * half_width / grid_n;
 
     float lit = 0;
     for (int i = 0; i < grid_n; i++) {
         for (int j = 0; j < grid_n; j++) {
             int k = i * grid_n + j;
             float2 jitter = bool(use_jitter) ? float2(rand_pcg(pixel, k, 0), rand_pcg(pixel, k, 1)) : float2(0.5);
-            float2 offset = -1 * filter_radius + (float2(i, j) + jitter) * cell;
+            float2 offset = -1 * half_width + (float2(i, j) + jitter) * cell;
             float bias = lerp(biasA, biasB, rand_pcg(pixel, k, 2)) / sv.depth_range;
             lit += compare_texel(map, sv.map_size, center + offset, z, bias);
         }

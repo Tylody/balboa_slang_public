@@ -163,8 +163,10 @@ def hw5(args):
     map_size = 1024
     biasA = 0.5
     biasB = 0.5
-    filter_radius = 2
+    res_factor = 3
+    min_size = 2
     grid_n = 4
+    use_jitter = 1
 
     # Upload meshes to GPU
     gpu_meshes = []
@@ -393,7 +395,9 @@ def hw5(args):
             cursor.find_field("shadow_map").write(shadow_depth_image)
             cursor.find_field("biasA").write(biasA)
             cursor.find_field("biasB").write(biasB)
-            cursor.find_field("filter_radius").write(filter_radius)
+            cursor.find_field("res_factor").write(res_factor)
+            cursor.find_field("min_size").write(min_size)
+            cursor.find_field("use_jitter").write(use_jitter)
             cursor.find_field("grid_n").write(grid_n)
 
 
