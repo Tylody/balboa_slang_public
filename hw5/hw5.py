@@ -98,7 +98,7 @@ class ShadowView:
         self.depth_range = depth_range
         self.texel_size = texel_size
 
-def make_shadow_view(light_dir, points_covered, S):
+def make_shadow_view(light_dir, points_covered, S, depth_points):
 
     light_dir = np.array(light_dir, dtype=np.float32)
     forward = -1 * light_dir / np.linalg.norm(light_dir);
@@ -121,9 +121,12 @@ def make_shadow_view(light_dir, points_covered, S):
     pts = np.column_stack((points_covered,[1]*len(points_covered)))
     light_view_points = pts @ np.transpose(light_view)
 
+    depths = np.column_stack((depth_points,[1]*len(depth_points)))
+    depth_view_points = depths @ np.transpose(light_view)
+
     l,r = min(light_view_points[:,0]), max(light_view_points[:,0])
     b,t = min(light_view_points[:,1]), max(light_view_points[:,1])
-    n,f = min(-1 * light_view_points[:,2]), max(-1 * light_view_points[:,2])
+    n,f = min(-1 * depth_view_points[:,2]), max(-1 * depth_view_points[:,2])
 
     # widen range slightly
     def widen(a,b):
@@ -141,6 +144,30 @@ def make_shadow_view(light_dir, points_covered, S):
 
     shadowView = ShadowView(projection @ light_view, S, f - n, ((r-l) / S, (t-b)/S))
     return shadowView
+
+def define_splits(num_cascades, shadow_far, shadow_near, split_lambda):
+    splits = []
+    splits.append(shadow_near)
+    for i in range(1, num_cascades):
+        log_part = shadow_near * (shadow_far / shadow_near) ** (i / num_cascades)
+        uni_part = shadow_near + (shadow_far - shadow_near) * (i / num_cascades)
+        splits.append( split_lambda * log_part + (1 - split_lambda) * uni_part )
+    splits.append(shadow_far)
+    return splits
+
+def slice_corners(cam_to_world, s, a, near_d, far_d):
+    corners = []
+    for d in (near_d, far_d):
+        for sx in (-1, 1):
+            for sy in (-1, 1):
+                corners.append([sx * s * a * d, sy * s * d, -d])
+
+    corner_array = np.array(corners)
+    
+    h = np.column_stack((corner_array, [1] * len(corner_array)))
+    return (h @ np.transpose(cam_to_world))[:,:3]
+
+
 
 def hw5(args):
     slang_device = spy.create_device()
@@ -168,6 +195,13 @@ def hw5(args):
     num_samples = 16
     min_samples = 2
     use_jitter = 1
+    num_cascades = 3
+    shadow_far = 90
+    shadow_near = 0.5
+    split_lambda = 0.6
+
+    splits = define_splits(num_cascades, shadow_far, shadow_near, split_lambda)
+    print(splits)
 
     # Upload meshes to GPU
     gpu_meshes = []
@@ -353,8 +387,18 @@ def hw5(args):
             h = np.column_stack((mesh.vertices, [1] * len(mesh.vertices)))
             world_points.append((h @ np.transpose(M))[:,:3])
         points = np.concatenate(world_points,axis=0)
-        shadow_view = make_shadow_view(scene.light_dir, points, map_size)
 
+        # corners = slice_corners(cam_to_world, camera.s, a, splits[0], splits[1])
+        # print(corners)
+        # shadow_views = []
+        # for i in range(num_cascades):
+        #     corners = slice_corners(cam_to_world, camera.s, a, splits[i], splits[i+1])
+        #     view_i = make_shadow_view(scene.light_dir, corners, map_size, points)
+        #     shadow_views.append(view_i)
+        #     print(shadow_views[i].texel_size)
+        
+        shadow_view = make_shadow_view(scene.light_dir, points, map_size, points)
+        # print(shadow_view.texel_size)
         render_depth_map(command_encoder, shadow_view, model_matrices)
 
         render_pass = command_encoder.begin_render_pass(render_pass_desc)

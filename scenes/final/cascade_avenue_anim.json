@@ -1,0 +1,980 @@
+{
+ "duration": 12.0,
+ "camera": {
+  "resolution": [
+   960,
+   540
+  ],
+  "s": 0.6,
+  "z_near": 0.05,
+  "transform_keyframes": [
+   {
+    "time": 0.0,
+    "transform": [
+     {
+      "lookat": {
+       "position": [
+        0,
+        2.2,
+        4.0
+       ],
+       "target": [
+        0,
+        1.0,
+        -20.0
+       ],
+       "up": [
+        0,
+        1,
+        0
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "time": 6.0,
+    "transform": [
+     {
+      "lookat": {
+       "position": [
+        0,
+        2.2,
+        -50.0
+       ],
+       "target": [
+        0,
+        1.0,
+        -74.0
+       ],
+       "up": [
+        0,
+        1,
+        0
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "time": 12.0,
+    "transform": [
+     {
+      "lookat": {
+       "position": [
+        0,
+        2.2,
+        4.0
+       ],
+       "target": [
+        0,
+        1.0,
+        -20.0
+       ],
+       "up": [
+        0,
+        1,
+        0
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "background": [
+  0.08,
+  0.1,
+  0.14
+ ],
+ "light": {
+  "light_dir": [
+   0.55,
+   0.5,
+   0.3
+  ],
+  "light_color": [
+   1,
+   1,
+   1
+  ]
+ },
+ "objects": [
+  {
+   "filename": "meshes/ground.json",
+   "transform": [
+    {
+     "scale": [
+      20,
+      1,
+      50
+     ]
+    },
+    {
+     "translate": [
+      0,
+      0,
+      -40
+     ]
+    }
+   ],
+   "material": {
+    "Kd": [
+     0.72,
+     0.72,
+     0.68
+    ],
+    "Ks": [
+     0,
+     0,
+     0
+    ],
+    "exponent": 1.0
+   }
+  },
+  {
+   "filename": "../hw2/uv_sphere.json",
+   "transform": [
+    {
+     "scale": [
+      0.4,
+      0.4,
+      0.4
+     ]
+    },
+    {
+     "translate": [
+      -0.9,
+      0.4,
+      -2.5
+     ]
+    }
+   ],
+   "material": {
+    "texture": "../hw2/uv_texture.png",
+    "Ks": [
+     0.13,
+     0.13,
+     0.13
+    ],
+    "exponent": 48.0
+   }
+  },
+  {
+   "filename": "meshes/box.json",
+   "transform": [
+    {
+     "scale": [
+      0.05,
+      0.6,
+      0.05
+     ]
+    },
+    {
+     "translate": [
+      0.8,
+      0.6,
+      -3.0
+     ]
+    }
+   ],
+   "material": {
+    "Kd": [
+     0.8,
+     0.42,
+     0.22
+    ],
+    "Ks": [
+     0.05,
+     0.05,
+     0.05
+    ],
+    "exponent": 16.0
+   }
+  },
+  {
+   "filename": "meshes/box.json",
+   "transform": [
+    {
+     "scale": [
+      0.25,
+      1.5,
+      0.25
+     ]
+    },
+    {
+     "translate": [
+      -4.0,
+      1.5,
+      -6.0
+     ]
+    }
+   ],
+   "material": {
+    "Kd": [
+     0.8,
+     0.42,
+     0.22
+    ],
+    "Ks": [
+     0.05,
+     0.05,
+     0.05
+    ],
+    "exponent": 16.0
+   }
+  },
+  {
+   "filename": "meshes/box.json",
+   "transform": [
+    {
+     "scale": [
+      0.25,
+      1.5,
+      0.25
+     ]
+    },
+    {
+     "translate": [
+      4.0,
+      1.5,
+      -6.0
+     ]
+    }
+   ],
+   "material": {
+    "Kd": [
+     0.8,
+     0.42,
+     0.22
+    ],
+    "Ks": [
+     0.05,
+     0.05,
+     0.05
+    ],
+    "exponent": 16.0
+   }
+  },
+  {
+   "filename": "meshes/box.json",
+   "transform": [
+    {
+     "scale": [
+      0.25,
+      1.5,
+      0.25
+     ]
+    },
+    {
+     "translate": [
+      -4.0,
+      1.5,
+      -14.0
+     ]
+    }
+   ],
+   "material": {
+    "Kd": [
+     0.8,
+     0.42,
+     0.22
+    ],
+    "Ks": [
+     0.05,
+     0.05,
+     0.05
+    ],
+    "exponent": 16.0
+   }
+  },
+  {
+   "filename": "meshes/box.json",
+   "transform": [
+    {
+     "scale": [
+      0.25,
+      1.5,
+      0.25
+     ]
+    },
+    {
+     "translate": [
+      4.0,
+      1.5,
+      -14.0
+     ]
+    }
+   ],
+   "material": {
+    "Kd": [
+     0.8,
+     0.42,
+     0.22
+    ],
+    "Ks": [
+     0.05,
+     0.05,
+     0.05
+    ],
+    "exponent": 16.0
+   }
+  },
+  {
+   "filename": "meshes/box.json",
+   "transform": [
+    {
+     "scale": [
+      0.25,
+      1.5,
+      0.25
+     ]
+    },
+    {
+     "translate": [
+      -4.0,
+      1.5,
+      -22.0
+     ]
+    }
+   ],
+   "material": {
+    "Kd": [
+     0.8,
+     0.42,
+     0.22
+    ],
+    "Ks": [
+     0.05,
+     0.05,
+     0.05
+    ],
+    "exponent": 16.0
+   }
+  },
+  {
+   "filename": "meshes/box.json",
+   "transform": [
+    {
+     "scale": [
+      0.25,
+      1.5,
+      0.25
+     ]
+    },
+    {
+     "translate": [
+      4.0,
+      1.5,
+      -22.0
+     ]
+    }
+   ],
+   "material": {
+    "Kd": [
+     0.8,
+     0.42,
+     0.22
+    ],
+    "Ks": [
+     0.05,
+     0.05,
+     0.05
+    ],
+    "exponent": 16.0
+   }
+  },
+  {
+   "filename": "meshes/box.json",
+   "transform": [
+    {
+     "scale": [
+      0.25,
+      1.5,
+      0.25
+     ]
+    },
+    {
+     "translate": [
+      -4.0,
+      1.5,
+      -30.0
+     ]
+    }
+   ],
+   "material": {
+    "Kd": [
+     0.8,
+     0.42,
+     0.22
+    ],
+    "Ks": [
+     0.05,
+     0.05,
+     0.05
+    ],
+    "exponent": 16.0
+   }
+  },
+  {
+   "filename": "meshes/box.json",
+   "transform": [
+    {
+     "scale": [
+      0.25,
+      1.5,
+      0.25
+     ]
+    },
+    {
+     "translate": [
+      4.0,
+      1.5,
+      -30.0
+     ]
+    }
+   ],
+   "material": {
+    "Kd": [
+     0.8,
+     0.42,
+     0.22
+    ],
+    "Ks": [
+     0.05,
+     0.05,
+     0.05
+    ],
+    "exponent": 16.0
+   }
+  },
+  {
+   "filename": "meshes/box.json",
+   "transform": [
+    {
+     "scale": [
+      0.25,
+      1.5,
+      0.25
+     ]
+    },
+    {
+     "translate": [
+      -4.0,
+      1.5,
+      -38.0
+     ]
+    }
+   ],
+   "material": {
+    "Kd": [
+     0.8,
+     0.42,
+     0.22
+    ],
+    "Ks": [
+     0.05,
+     0.05,
+     0.05
+    ],
+    "exponent": 16.0
+   }
+  },
+  {
+   "filename": "meshes/box.json",
+   "transform": [
+    {
+     "scale": [
+      0.25,
+      1.5,
+      0.25
+     ]
+    },
+    {
+     "translate": [
+      4.0,
+      1.5,
+      -38.0
+     ]
+    }
+   ],
+   "material": {
+    "Kd": [
+     0.8,
+     0.42,
+     0.22
+    ],
+    "Ks": [
+     0.05,
+     0.05,
+     0.05
+    ],
+    "exponent": 16.0
+   }
+  },
+  {
+   "filename": "meshes/box.json",
+   "transform": [
+    {
+     "scale": [
+      0.25,
+      1.5,
+      0.25
+     ]
+    },
+    {
+     "translate": [
+      -4.0,
+      1.5,
+      -46.0
+     ]
+    }
+   ],
+   "material": {
+    "Kd": [
+     0.8,
+     0.42,
+     0.22
+    ],
+    "Ks": [
+     0.05,
+     0.05,
+     0.05
+    ],
+    "exponent": 16.0
+   }
+  },
+  {
+   "filename": "meshes/box.json",
+   "transform": [
+    {
+     "scale": [
+      0.25,
+      1.5,
+      0.25
+     ]
+    },
+    {
+     "translate": [
+      4.0,
+      1.5,
+      -46.0
+     ]
+    }
+   ],
+   "material": {
+    "Kd": [
+     0.8,
+     0.42,
+     0.22
+    ],
+    "Ks": [
+     0.05,
+     0.05,
+     0.05
+    ],
+    "exponent": 16.0
+   }
+  },
+  {
+   "filename": "meshes/box.json",
+   "transform": [
+    {
+     "scale": [
+      0.25,
+      1.5,
+      0.25
+     ]
+    },
+    {
+     "translate": [
+      -4.0,
+      1.5,
+      -54.0
+     ]
+    }
+   ],
+   "material": {
+    "Kd": [
+     0.8,
+     0.42,
+     0.22
+    ],
+    "Ks": [
+     0.05,
+     0.05,
+     0.05
+    ],
+    "exponent": 16.0
+   }
+  },
+  {
+   "filename": "meshes/box.json",
+   "transform": [
+    {
+     "scale": [
+      0.25,
+      1.5,
+      0.25
+     ]
+    },
+    {
+     "translate": [
+      4.0,
+      1.5,
+      -54.0
+     ]
+    }
+   ],
+   "material": {
+    "Kd": [
+     0.8,
+     0.42,
+     0.22
+    ],
+    "Ks": [
+     0.05,
+     0.05,
+     0.05
+    ],
+    "exponent": 16.0
+   }
+  },
+  {
+   "filename": "meshes/box.json",
+   "transform": [
+    {
+     "scale": [
+      0.25,
+      1.5,
+      0.25
+     ]
+    },
+    {
+     "translate": [
+      -4.0,
+      1.5,
+      -62.0
+     ]
+    }
+   ],
+   "material": {
+    "Kd": [
+     0.8,
+     0.42,
+     0.22
+    ],
+    "Ks": [
+     0.05,
+     0.05,
+     0.05
+    ],
+    "exponent": 16.0
+   }
+  },
+  {
+   "filename": "meshes/box.json",
+   "transform": [
+    {
+     "scale": [
+      0.25,
+      1.5,
+      0.25
+     ]
+    },
+    {
+     "translate": [
+      4.0,
+      1.5,
+      -62.0
+     ]
+    }
+   ],
+   "material": {
+    "Kd": [
+     0.8,
+     0.42,
+     0.22
+    ],
+    "Ks": [
+     0.05,
+     0.05,
+     0.05
+    ],
+    "exponent": 16.0
+   }
+  },
+  {
+   "filename": "meshes/box.json",
+   "transform": [
+    {
+     "scale": [
+      0.25,
+      1.5,
+      0.25
+     ]
+    },
+    {
+     "translate": [
+      -4.0,
+      1.5,
+      -70.0
+     ]
+    }
+   ],
+   "material": {
+    "Kd": [
+     0.8,
+     0.42,
+     0.22
+    ],
+    "Ks": [
+     0.05,
+     0.05,
+     0.05
+    ],
+    "exponent": 16.0
+   }
+  },
+  {
+   "filename": "meshes/box.json",
+   "transform": [
+    {
+     "scale": [
+      0.25,
+      1.5,
+      0.25
+     ]
+    },
+    {
+     "translate": [
+      4.0,
+      1.5,
+      -70.0
+     ]
+    }
+   ],
+   "material": {
+    "Kd": [
+     0.8,
+     0.42,
+     0.22
+    ],
+    "Ks": [
+     0.05,
+     0.05,
+     0.05
+    ],
+    "exponent": 16.0
+   }
+  },
+  {
+   "filename": "meshes/box.json",
+   "transform": [
+    {
+     "scale": [
+      0.25,
+      1.5,
+      0.25
+     ]
+    },
+    {
+     "translate": [
+      -4.0,
+      1.5,
+      -78.0
+     ]
+    }
+   ],
+   "material": {
+    "Kd": [
+     0.8,
+     0.42,
+     0.22
+    ],
+    "Ks": [
+     0.05,
+     0.05,
+     0.05
+    ],
+    "exponent": 16.0
+   }
+  },
+  {
+   "filename": "meshes/box.json",
+   "transform": [
+    {
+     "scale": [
+      0.25,
+      1.5,
+      0.25
+     ]
+    },
+    {
+     "translate": [
+      4.0,
+      1.5,
+      -78.0
+     ]
+    }
+   ],
+   "material": {
+    "Kd": [
+     0.8,
+     0.42,
+     0.22
+    ],
+    "Ks": [
+     0.05,
+     0.05,
+     0.05
+    ],
+    "exponent": 16.0
+   }
+  },
+  {
+   "filename": "../hw2/uv_sphere.json",
+   "transform": [
+    {
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "translate": [
+      0,
+      1,
+      -10.0
+     ]
+    }
+   ],
+   "material": {
+    "texture": "../hw2/uv_texture.png",
+    "Ks": [
+     0.13,
+     0.13,
+     0.13
+    ],
+    "exponent": 48.0
+   }
+  },
+  {
+   "filename": "../hw2/uv_sphere.json",
+   "transform": [
+    {
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "translate": [
+      0,
+      1,
+      -22.0
+     ]
+    }
+   ],
+   "material": {
+    "texture": "../hw2/uv_texture.png",
+    "Ks": [
+     0.13,
+     0.13,
+     0.13
+    ],
+    "exponent": 48.0
+   }
+  },
+  {
+   "filename": "../hw2/uv_sphere.json",
+   "transform": [
+    {
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "translate": [
+      0,
+      1,
+      -40.0
+     ]
+    }
+   ],
+   "material": {
+    "texture": "../hw2/uv_texture.png",
+    "Ks": [
+     0.13,
+     0.13,
+     0.13
+    ],
+    "exponent": 48.0
+   }
+  },
+  {
+   "filename": "../hw2/uv_sphere.json",
+   "transform": [
+    {
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "translate": [
+      0,
+      1,
+      -65.0
+     ]
+    }
+   ],
+   "material": {
+    "texture": "../hw2/uv_texture.png",
+    "Ks": [
+     0.13,
+     0.13,
+     0.13
+    ],
+    "exponent": 48.0
+   }
+  },
+  {
+   "filename": "meshes/box.json",
+   "transform": [
+    {
+     "scale": [
+      3,
+      3,
+      1.5
+     ]
+    },
+    {
+     "translate": [
+      0,
+      3,
+      -84
+     ]
+    }
+   ],
+   "material": {
+    "Kd": [
+     0.35,
+     0.5,
+     0.75
+    ],
+    "Ks": [
+     0.05,
+     0.05,
+     0.05
+    ],
+    "exponent": 16.0
+   }
+  }
+ ]
+}
