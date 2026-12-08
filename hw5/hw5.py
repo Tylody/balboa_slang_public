@@ -161,11 +161,12 @@ def hw5(args):
     a = width / height
 
     map_size = 1024
-    biasA = 0.5
-    biasB = 0.5
+    biasA = 0.08
+    biasB = 0.12
     res_factor = 3
     min_size = 2
-    grid_n = 4
+    num_samples = 16
+    min_samples = 2
     use_jitter = 1
 
     # Upload meshes to GPU
@@ -398,7 +399,8 @@ def hw5(args):
             cursor.find_field("res_factor").write(res_factor)
             cursor.find_field("min_size").write(min_size)
             cursor.find_field("use_jitter").write(use_jitter)
-            cursor.find_field("grid_n").write(grid_n)
+            cursor.find_field("num_samples").write(num_samples)
+            cursor.find_field("min_samples").write(min_samples)
 
 
             render_pass.set_render_state(gpu_mesh['render_state'])

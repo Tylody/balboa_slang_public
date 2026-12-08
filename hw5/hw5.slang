@@ -34,7 +34,8 @@ uniform float biasB;
 uniform int use_jitter;
 uniform float res_factor;
 uniform float min_size; 
-uniform int grid_n;
+uniform int num_samples;
+uniform int min_samples;
 
 [shader("vertex")]
 VertexOutput vertex_main(uint vid : SV_VertexID) {
@@ -96,20 +97,37 @@ float visibility(Texture2D<float> map, ShadowView sv, float3 world_pos, uint2 pi
     float2 half_width = size * sv.map_size * res_factor; // texels
     half_width = float2(max(half_width.x, min_size), max(half_width.y, min_size));
 
+    int2 n;
+    float area = 4 * half_width.x * half_width.y; // texels
+
+    if (area < num_samples) {
+        // small region - one sample per texel
+        n.x = int(2 * half_width.x + 0.5);
+        n.y = int(2 * half_width.y + 0.5);
+        n.x = min(max(min_samples, n.x), num_samples);
+        n.y = min(max(min_samples, n.y), num_samples);
+    } else {
+        // larger region - split samples to match shape
+        n.y = int(sqrt(half_width.y * num_samples / half_width.x) + 0.5);
+        n.y = min(max(min_samples, n.y), num_samples);
+        n.x = int(float(num_samples) / n.y + 0.5);
+        n.x = min(max(min_samples, n.x), num_samples);
+    }
+
     float2 center = uv * sv.map_size;
-    float2 cell = 2 * half_width / grid_n;
+    float2 cell = 2 * half_width / float2(n);
 
     float lit = 0;
-    for (int i = 0; i < grid_n; i++) {
-        for (int j = 0; j < grid_n; j++) {
-            int k = i * grid_n + j;
+    for (int i = 0; i < n.x; i++) {
+        for (int j = 0; j < n.y; j++) {
+            int k = i * n.y + j;
             float2 jitter = bool(use_jitter) ? float2(rand_pcg(pixel, k, 0), rand_pcg(pixel, k, 1)) : float2(0.5);
             float2 offset = -1 * half_width + (float2(i, j) + jitter) * cell;
             float bias = lerp(biasA, biasB, rand_pcg(pixel, k, 2)) / sv.depth_range;
             lit += compare_texel(map, sv.map_size, center + offset, z, bias);
         }
     }
-    return lit / (grid_n * grid_n);
+    return lit / (n.x * n.y);
 }
 
 [shader("fragment")]
