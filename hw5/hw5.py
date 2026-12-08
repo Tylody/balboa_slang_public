@@ -161,7 +161,10 @@ def hw5(args):
     a = width / height
 
     map_size = 1024
-    bias_world = 0.5
+    biasA = 0.5
+    biasB = 0.5
+    filter_radius = 2
+    grid_n = 4
 
     # Upload meshes to GPU
     gpu_meshes = []
@@ -388,7 +391,10 @@ def hw5(args):
             cursor.find_field("shadow_view").find_field("depth_range").write(float(shadow_view.depth_range))
             cursor.find_field("shadow_view").find_field("texel_size").write(spy.float2(shadow_view.texel_size))
             cursor.find_field("shadow_map").write(shadow_depth_image)
-            cursor.find_field("bias_world").write(bias_world)
+            cursor.find_field("biasA").write(biasA)
+            cursor.find_field("biasB").write(biasB)
+            cursor.find_field("filter_radius").write(filter_radius)
+            cursor.find_field("grid_n").write(grid_n)
 
 
             render_pass.set_render_state(gpu_mesh['render_state'])

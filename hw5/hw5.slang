@@ -29,7 +29,11 @@ struct ShadowView {
 uniform ShadowView shadow_view;
 uniform float4x4 light_MVP;
 Texture2D<float> shadow_map;
-uniform float bias_world;
+uniform float biasA;
+uniform float biasB;
+uniform int use_jitter;
+uniform float filter_radius;
+uniform int grid_n;
 
 [shader("vertex")]
 VertexOutput vertex_main(uint vid : SV_VertexID) {
@@ -48,20 +52,49 @@ VertexOutput vertex_main(uint vid : SV_VertexID) {
     return output;
 }
 
-float visibility(Texture2D<float> map, ShadowView sv, float3 world_pos) {
+// taken from Nathan Reed: https://www.reedbeta.com/blog/hash-functions-for-gpu-rendering/
+uint pcg_hash(uint input) {
+    uint state = input * 747796405u + 2891336453u;
+    uint word = ((state >> ((state >> 28u) + 4u)) ^ state) * 277803737u;
+    return (word >> 22u) ^ word;
+}
+
+float rand_pcg(uint2 pixel, uint sample_index, uint stream) {
+    uint h = pcg_hash(pixel.x);
+    h = pcg_hash(h + pixel.y);
+    h = pcg_hash(h + sample_index);
+    h = pcg_hash(h + stream);
+    return float(h >> 8) / 16777216.0; // clamps values to [0,1)
+}
+
+float compare_texel(Texture2D<float> map, int map_size, float2 position, float z, float bias) {
+    if (position.x < 0 || position.x >= map_size || position.y < 0 || position.y >= map_size) return 1.0;
+    float stored = map.Load(int3(int2(position), 0));
+    return (z - bias > stored) ? 0.0 : 1.0;
+}
+
+float visibility(Texture2D<float> map, ShadowView sv, float3 world_pos, uint2 pixel) {
 
     float4 q = mul(sv.light_matrix, float4(world_pos, 1));
     float2 uv = float2(0.5 + 0.5 * q.x, 0.5 - 0.5 * q.y);
     float z = q.z;
 
-    if (uv.x < 0 || uv.x > 1 || uv.y < 0 || uv.y > 1 || z < 0 || z > 1) return 1.0;
+    if (z < 0 || z > 1) return 1.0;
 
-    int2 texel = int2(uv * sv.map_size);
-    texel = min(texel, sv.map_size - 1);
+    float2 center = uv * sv.map_size;
+    float cell = 2 * filter_radius / grid_n;
 
-    float stored = map.Load(int3(texel, 0));
-    float bias = bias_world / sv.depth_range;
-    return (z - bias > stored) ? 0.0 : 1.0;
+    float lit = 0;
+    for (int i = 0; i < grid_n; i++) {
+        for (int j = 0; j < grid_n; j++) {
+            int k = i * grid_n + j;
+            float2 jitter = bool(use_jitter) ? float2(rand_pcg(pixel, k, 0), rand_pcg(pixel, k, 1)) : float2(0.5);
+            float2 offset = -1 * filter_radius + (float2(i, j) + jitter) * cell;
+            float bias = lerp(biasA, biasB, rand_pcg(pixel, k, 2)) / sv.depth_range;
+            lit += compare_texel(map, sv.map_size, center + offset, z, bias);
+        }
+    }
+    return lit / (grid_n * grid_n);
 }
 
 [shader("fragment")]
@@ -73,7 +106,7 @@ float4 fragment_main(VertexOutput input) : SV_Target {
     float3 v = normalize(camera_position - input.world_position);
     float3 Kd = Kd_texture.Sample(Kd_sampler, input.uv).rgb;
 
-    float vis = visibility(shadow_map, shadow_view, input.world_position);
+    float vis = visibility(shadow_map, shadow_view, input.world_position, uint2(input.position.xy));
 
     float n_l = dot(n,l);
     float3 amb = 0.2 * Kd;
