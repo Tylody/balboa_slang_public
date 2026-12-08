@@ -84,6 +84,64 @@ def create_Kd_texture(slang_device, material, scene_dir):
         data=np.array(rgba, dtype=np.uint8, copy=True, order='C').ravel()
     )
 
+# ShadowView structure:
+class ShadowView:
+    """
+    light_matrix: light_proj @ light_view
+    map_size: S
+    depth_range: f-n, world units
+    texel_size: (r-l) / S & (t-b) / S, world units for texture pixels
+    """
+    def __init__(self,light_matrix,map_size,depth_range,texel_size):
+        self.light_matrix = light_matrix
+        self.map_size = map_size 
+        self.depth_range = depth_range
+        self.texel_size = texel_size
+
+def make_shadow_view(light_dir, points_covered, S):
+
+    light_dir = np.array(light_dir, dtype=np.float32)
+    forward = -1 * light_dir / np.linalg.norm(light_dir);
+
+    # used to compute cross product for right basis vector
+    helper = (0,1,0)
+    if abs(np.dot(forward,helper)) > 0.99:
+        helper = (1,0,0)
+
+    right = np.cross(forward,helper) / np.linalg.norm(np.cross(forward,helper))
+    up = np.cross(right,forward)
+
+    light_view = np.array([
+        np.append(right,[0]),
+        np.append(up,[0]),
+        np.append((-1 * forward),[0]),
+        [0,0,0,1]
+    ], dtype=np.float32)
+
+    pts = np.column_stack((points_covered,[1]*len(points_covered)))
+    light_view_points = pts @ np.transpose(light_view)
+
+    l,r = min(light_view_points[:,0]), max(light_view_points[:,0])
+    b,t = min(light_view_points[:,1]), max(light_view_points[:,1])
+    n,f = min(-1 * light_view_points[:,2]), max(-1 * light_view_points[:,2])
+
+    # widen range slightly
+    def widen(a,b):
+        return a - (b - a) * 0.01, b + (b - a) * 0.01
+    l,r = widen(l,r)
+    b,t = widen(b,t)
+    n,f = widen(n,f)
+
+    projection = np.array([
+        [2 / (r-l),0,0,-1 * (r+l) / (r-l)],
+        [0, 2 / (t-b), 0, -1 * (t+b) / (t-b)],
+        [0, 0, -1 / (f-n), -1 * n / (f-n)],
+        [0, 0, 0, 1]
+    ], dtype=np.float32)
+
+    shadowView = ShadowView(projection @ light_view, S, f - n, ((r-l) / S, (t-b)/S))
+    return shadowView
+
 def hw5(args):
     slang_device = spy.create_device()
     program = slang_device.load_program(
@@ -91,11 +149,19 @@ def hw5(args):
         ["vertex_main", "fragment_main"]
     )
 
+    depth_program = slang_device.load_program(
+        "hw5/hw5.slang",
+        ["depth_vertex_main"]
+    )
+
     scene = hw2_scene.parse_scene(args.scene)
     camera = scene.camera
     width = camera.resolution[0]
     height = camera.resolution[1]
     a = width / height
+
+    map_size = 1024
+    bias_world = 0.5
 
     # Upload meshes to GPU
     gpu_meshes = []
@@ -121,12 +187,20 @@ def hw5(args):
             'index_format': spy.IndexFormat.uint32,
         })
 
+        shadow_render_state = spy.RenderState({
+            'viewports': [spy.Viewport.from_size(map_size, map_size)],
+            'scissor_rects': [spy.ScissorRect.from_size(map_size, map_size)],
+            'index_buffer': spy.BufferOffsetPair(indices),
+            'index_format': spy.IndexFormat.uint32,
+        })
+
         gpu_meshes.append({
             'vertices': vertices,
             'indices': indices,
             'vertex_normals': vertex_normals,
             'vertex_uvs': vertex_uvs,
-            'render_state': render_state
+            'render_state': render_state,
+            'shadow_render_state': shadow_render_state
         })
 
     color_image = slang_device.create_texture(
@@ -147,6 +221,14 @@ def hw5(args):
     color_view = color_image.create_view()
     depth_view = depth_image.create_view()
 
+    shadow_depth_image = slang_device.create_texture(
+        width=map_size,
+        height=map_size,
+        format=spy.Format.d32_float,
+        usage=spy.TextureUsage.depth_stencil | spy.TextureUsage.shader_resource | spy.TextureUsage.copy_source
+    )
+    shadow_depth_view = shadow_depth_image.create_view()
+
     pipeline = slang_device.create_render_pipeline(
         program=program,
         input_layout=None,
@@ -154,6 +236,22 @@ def hw5(args):
         targets=[
             spy.ColorTargetDesc({"format": color_image.format})
         ],
+        depth_stencil=spy.DepthStencilDesc({
+            "format": spy.Format.d32_float,
+            "depth_test_enable": True,
+            "depth_write_enable": True,
+            "depth_func": spy.ComparisonFunc.less,
+        }),
+        rasterizer=spy.RasterizerDesc({
+            "cull_mode": spy.CullMode.none
+        }),
+    )
+
+    shadow_pipeline = slang_device.create_render_pipeline(
+        program=depth_program,
+        input_layout=None,
+        primitive_topology=spy.PrimitiveTopology.triangle_list,
+        targets=[],
         depth_stencil=spy.DepthStencilDesc({
             "format": spy.Format.d32_float,
             "depth_test_enable": True,
@@ -185,6 +283,15 @@ def hw5(args):
         }),
     })
 
+    shadow_render_pass_desc = spy.RenderPassDesc({
+        'depth_stencil_attachment': spy.RenderPassDepthStencilAttachment({
+            'view': shadow_depth_view,
+            'depth_load_op': spy.LoadOp.clear,
+            'depth_store_op': spy.StoreOp.store,
+            'depth_clear_value': 1.0,
+        }),
+    })
+
     clip_projection = np.array([
         [1 / (camera.s * a), 0, 0, 0],
         [0, 1 / camera.s, 0, 0],
@@ -201,6 +308,22 @@ def hw5(args):
 
     Kd_sampler = slang_device.create_sampler()
 
+    def render_depth_map(command_encoder, shadow_view,model_matrices):
+        render_pass = command_encoder.begin_render_pass(shadow_render_pass_desc)
+        for mesh, gpu_mesh, M in zip(scene.meshes, gpu_meshes, model_matrices):
+            cursor = spy.ShaderCursor(render_pass.bind_pipeline(shadow_pipeline))
+
+            cursor.find_field("vertices").write(gpu_mesh['vertices'])
+            cursor.find_field("light_MVP").write(spy.float4x4(shadow_view.light_matrix @ M))
+
+            render_pass.set_render_state(gpu_mesh['shadow_render_state'])
+            render_pass.draw_indexed(spy.DrawArguments({
+                "vertex_count": 3 * len(mesh.faces),
+                "instance_count": 1,
+                "start_index_location": 0,
+            }))
+        render_pass.end()
+
     def render_frame(command_encoder, t):
         t = t % scene.duration
         # HW 2.7 TODO: compute cam_to_world and view matrix
@@ -212,18 +335,29 @@ def hw5(args):
 
         view_matrix = np.linalg.inv(cam_to_world).astype(np.float32)
 
-        render_pass = command_encoder.begin_render_pass(render_pass_desc)
-
-        for mesh, gpu_mesh, Kd_texture in zip(scene.meshes, gpu_meshes, Kd_textures):
-            # HW 2.7 TODO: compute the model matrix
-            # remember to handle animation if keyframes exist
-
+        model_matrices = []
+        for mesh in scene.meshes:
             transform_model_matrix = mesh.model_matrix
             if mesh.transform_keyframes:
                 transform_model_matrix = hw2_scene.compose_transformations(interpolate_transformation(mesh.transform_keyframes,t))
+            model_matrices.append(np.array(transform_model_matrix,dtype=np.float32))
 
-            model_matrix = transform_model_matrix
+        world_points = [] # list of N_i x 3 arrays
+        for mesh, M in zip(scene.meshes, model_matrices):
+            h = np.column_stack((mesh.vertices, [1] * len(mesh.vertices)))
+            world_points.append((h @ np.transpose(M))[:,:3])
+        points = np.concatenate(world_points,axis=0)
+        shadow_view = make_shadow_view(scene.light_dir, points, map_size)
 
+        render_depth_map(command_encoder, shadow_view, model_matrices)
+
+        render_pass = command_encoder.begin_render_pass(render_pass_desc)
+
+        for mesh, gpu_mesh, Kd_texture, M in zip(scene.meshes, gpu_meshes, Kd_textures, model_matrices):
+            # HW 2.7 TODO: compute the model matrix
+            # remember to handle animation if keyframes exist
+
+            model_matrix = M
             normal_matrix = np.linalg.inv(model_matrix[:3, :3]).T
             normal_matrix = np.asarray(normal_matrix, dtype=np.float32)
 
@@ -248,6 +382,14 @@ def hw5(args):
             cursor.find_field("Kd_sampler").write(Kd_sampler)
             cursor.find_field("Ks").write(spy.float3(mesh.material['Ks']))
             cursor.find_field("exponent").write(mesh.material['exponent'])
+
+            cursor.find_field("shadow_view").find_field("light_matrix").write(spy.float4x4(shadow_view.light_matrix))
+            cursor.find_field("shadow_view").find_field("map_size").write(int(shadow_view.map_size))
+            cursor.find_field("shadow_view").find_field("depth_range").write(float(shadow_view.depth_range))
+            cursor.find_field("shadow_view").find_field("texel_size").write(spy.float2(shadow_view.texel_size))
+            cursor.find_field("shadow_map").write(shadow_depth_image)
+            cursor.find_field("bias_world").write(bias_world)
+
 
             render_pass.set_render_state(gpu_mesh['render_state'])
             render_pass.draw_indexed(spy.DrawArguments({
@@ -277,3 +419,15 @@ def hw5(args):
             command_encoder.finish()
         )
         image.save_png(args.output, color_image.to_numpy())
+
+        depth = shadow_depth_image.to_numpy()
+        print(depth.shape, depth.dtype, depth.min(), depth.max())
+        depth = np.squeeze(depth)
+        fg = depth < 1 # boolean mask index of visible
+        gray = np.ones((map_size, map_size))
+        low, high = depth[fg].min(), depth[fg].max()
+        gray[fg] = 0.8 * (depth[fg] - low) / (high - low)
+        depth_map = np.array(gray * 255,dtype=np.uint8)
+
+        Image.fromarray(depth_map).save(os.path.splitext(args.output)[0] + "_depth.png")
+
