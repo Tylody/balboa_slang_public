@@ -1,122 +1,14295 @@
 {
-  "camera": {
-    "resolution": [
-      1920,
-      1080
-    ],
-    "s": 0.66,
-    "z_near": 0.5,
-    "transform": [
-      {
-        "lookat": {
-          "position": [
-            5,
-            7,
-            20
-          ],
-          "target": [
-            0,
-            11,
-            0
-          ],
-          "up": [
-            0,
-            1,
-            0
-          ]
-        }
-      }
-    ]
-  },
-  "background": [
-    0.35,
-    0.5,
-    0.75
+ "camera": {
+  "resolution": [
+   1920,
+   1080
   ],
-  "light": {
-    "light_dir": [
-      -0.55,
-      0.7,
-      0.45
-    ],
-    "light_color": [
+  "s": 0.66,
+  "z_near": 0.5,
+  "transform": [
+   {
+    "lookat": {
+     "position": [
+      5,
+      7,
+      20
+     ],
+     "target": [
+      0,
+      11,
+      0
+     ],
+     "up": [
+      0,
       1,
-      1,
-      1
-    ]
-  },
-  "objects": [
-    {
-      "filename": "solid_tint0.json",
-      "material": {
-        "texture": "../mojang_textures/house/atlas_tint0.png",
-        "Ks": [
-          0,
-          0,
-          0
-        ],
-        "exponent": 1.0
-      }
-    },
-    {
-      "filename": "solid_tint2.json",
-      "material": {
-        "texture": "../mojang_textures/house/atlas_tint2.png",
-        "Ks": [
-          0,
-          0,
-          0
-        ],
-        "exponent": 1.0
-      }
-    },
-    {
-      "filename": "solid_tint3.json",
-      "material": {
-        "texture": "../mojang_textures/house/atlas_tint3.png",
-        "Ks": [
-          0,
-          0,
-          0
-        ],
-        "exponent": 1.0
-      }
-    },
-    {
-      "filename": "solid_tint4.json",
-      "material": {
-        "texture": "../mojang_textures/house/atlas_tint4.png",
-        "Ks": [
-          0,
-          0,
-          0
-        ],
-        "exponent": 1.0
-      }
-    },
-    {
-      "filename": "solid.json",
-      "material": {
-        "texture": "../mojang_textures/house/atlas.png",
-        "Ks": [
-          0,
-          0,
-          0
-        ],
-        "exponent": 1.0
-      }
-    },
-    {
-      "filename": "water_tint1.json",
-      "material": {
-        "texture": "../mojang_textures/house/atlas_tint1.png",
-        "Ks": [
-          0,
-          0,
-          0
-        ],
-        "exponent": 1.0
-      }
+      0
+     ]
     }
+   }
   ]
+ },
+ "background": [
+  0.45,
+  0.5,
+  0.65
+ ],
+ "light": {
+  "light_dir": [
+   0.85,
+   0.42,
+   0.32
+  ],
+  "light_color": [
+   1.8,
+   0.9,
+   0.36
+  ]
+ },
+ "objects": [
+  {
+   "filename": "solid_tint0.json",
+   "material": {
+    "texture": "../mojang_textures/house/atlas_tint0.png",
+    "Ks": [
+     0,
+     0,
+     0
+    ],
+    "exponent": 1.0
+   }
+  },
+  {
+   "filename": "solid_tint2.json",
+   "material": {
+    "texture": "../mojang_textures/house/atlas_tint2.png",
+    "Ks": [
+     0,
+     0,
+     0
+    ],
+    "exponent": 1.0
+   }
+  },
+  {
+   "filename": "solid_tint3.json",
+   "material": {
+    "texture": "../mojang_textures/house/atlas_tint3.png",
+    "Ks": [
+     0,
+     0,
+     0
+    ],
+    "exponent": 1.0
+   }
+  },
+  {
+   "filename": "solid_tint4.json",
+   "material": {
+    "texture": "../mojang_textures/house/atlas_tint4.png",
+    "Ks": [
+     0,
+     0,
+     0
+    ],
+    "exponent": 1.0
+   }
+  },
+  {
+   "filename": "solid.json",
+   "material": {
+    "texture": "../mojang_textures/house/atlas.png",
+    "Ks": [
+     0,
+     0,
+     0
+    ],
+    "exponent": 1.0
+   }
+  },
+  {
+   "filename": "water_tint1.json",
+   "material": {
+    "texture": "../mojang_textures/house/atlas_tint1.png",
+    "Ks": [
+     0,
+     0,
+     0
+    ],
+    "exponent": 1.0
+   }
+  },
+  {
+   "filename": "clouds.json",
+   "transform_keyframes": [
+    {
+     "time": 0.0,
+     "transform": [
+      {
+       "translate": [
+        0,
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "time": 120.0,
+     "transform": [
+      {
+       "translate": [
+        200.0,
+        0,
+        0
+       ]
+      }
+     ]
+    }
+   ],
+   "material": {
+    "Kd": [
+     0.96,
+     0.9,
+     0.87
+    ],
+    "Ks": [
+     0,
+     0,
+     0
+    ],
+    "exponent": 1.0,
+    "unlit": true,
+    "casts_shadow": false
+   }
+  },
+  {
+   "filename": "bamboo_ground.json",
+   "material": {
+    "texture": "../mojang_textures/house/atlas_tint3.png",
+    "Ks": [
+     0,
+     0,
+     0
+    ],
+    "exponent": 1.0
+   }
+  },
+  {
+   "filename": "bamboo_static.json",
+   "material": {
+    "texture": "../mojang_textures/house/atlas.png",
+    "Ks": [
+     0,
+     0,
+     0
+    ],
+    "exponent": 1.0
+   }
+  },
+  {
+   "filename": "bamboo.json",
+   "transform_keyframes": [
+    {
+     "time": 0.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.867,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        1.979
+       ]
+      },
+      {
+       "rotate_x": [
+        1.242
+       ]
+      },
+      {
+       "translate": [
+        -54.76,
+        5.0,
+        -27.48
+       ]
+      }
+     ]
+    },
+    {
+     "time": 0.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.867,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        3.29
+       ]
+      },
+      {
+       "rotate_x": [
+        0.541
+       ]
+      },
+      {
+       "translate": [
+        -54.76,
+        5.0,
+        -27.48
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.867,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        2.673
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.477
+       ]
+      },
+      {
+       "translate": [
+        -54.76,
+        5.0,
+        -27.48
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.867,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        0.491
+       ]
+      },
+      {
+       "rotate_x": [
+        -1.215
+       ]
+      },
+      {
+       "translate": [
+        -54.76,
+        5.0,
+        -27.48
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.867,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.979
+       ]
+      },
+      {
+       "rotate_x": [
+        -1.242
+       ]
+      },
+      {
+       "translate": [
+        -54.76,
+        5.0,
+        -27.48
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.867,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -3.29
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.541
+       ]
+      },
+      {
+       "translate": [
+        -54.76,
+        5.0,
+        -27.48
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.867,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -2.673
+       ]
+      },
+      {
+       "rotate_x": [
+        0.477
+       ]
+      },
+      {
+       "translate": [
+        -54.76,
+        5.0,
+        -27.48
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.867,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -0.491
+       ]
+      },
+      {
+       "rotate_x": [
+        1.215
+       ]
+      },
+      {
+       "translate": [
+        -54.76,
+        5.0,
+        -27.48
+       ]
+      }
+     ]
+    },
+    {
+     "time": 4.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.867,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        1.979
+       ]
+      },
+      {
+       "rotate_x": [
+        1.242
+       ]
+      },
+      {
+       "translate": [
+        -54.76,
+        5.0,
+        -27.48
+       ]
+      }
+     ]
+    }
+   ],
+   "material": {
+    "texture": "../mojang_textures/house/atlas.png",
+    "Ks": [
+     0,
+     0,
+     0
+    ],
+    "exponent": 1.0
+   }
+  },
+  {
+   "filename": "bamboo.json",
+   "transform_keyframes": [
+    {
+     "time": 0.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.854,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.143
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.852
+       ]
+      },
+      {
+       "translate": [
+        -41.93,
+        5.0,
+        -31.68
+       ]
+      }
+     ]
+    },
+    {
+     "time": 0.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.854,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -2.146
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.434
+       ]
+      },
+      {
+       "translate": [
+        -41.93,
+        5.0,
+        -31.68
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.854,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.893
+       ]
+      },
+      {
+       "rotate_x": [
+        0.238
+       ]
+      },
+      {
+       "translate": [
+        -41.93,
+        5.0,
+        -31.68
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.854,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -0.53
+       ]
+      },
+      {
+       "rotate_x": [
+        0.77
+       ]
+      },
+      {
+       "translate": [
+        -41.93,
+        5.0,
+        -31.68
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.854,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        1.143
+       ]
+      },
+      {
+       "rotate_x": [
+        0.852
+       ]
+      },
+      {
+       "translate": [
+        -41.93,
+        5.0,
+        -31.68
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.854,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        2.146
+       ]
+      },
+      {
+       "rotate_x": [
+        0.434
+       ]
+      },
+      {
+       "translate": [
+        -41.93,
+        5.0,
+        -31.68
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.854,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        1.893
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.238
+       ]
+      },
+      {
+       "translate": [
+        -41.93,
+        5.0,
+        -31.68
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.854,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        0.53
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.77
+       ]
+      },
+      {
+       "translate": [
+        -41.93,
+        5.0,
+        -31.68
+       ]
+      }
+     ]
+    },
+    {
+     "time": 4.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.854,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.143
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.852
+       ]
+      },
+      {
+       "translate": [
+        -41.93,
+        5.0,
+        -31.68
+       ]
+      }
+     ]
+    }
+   ],
+   "material": {
+    "texture": "../mojang_textures/house/atlas.png",
+    "Ks": [
+     0,
+     0,
+     0
+    ],
+    "exponent": 1.0
+   }
+  },
+  {
+   "filename": "bamboo.json",
+   "transform_keyframes": [
+    {
+     "time": 0.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.075,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.738
+       ]
+      },
+      {
+       "rotate_x": [
+        0.286
+       ]
+      },
+      {
+       "translate": [
+        -35.7,
+        5.0,
+        -29.79
+       ]
+      }
+     ]
+    },
+    {
+     "time": 0.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.075,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -0.363
+       ]
+      },
+      {
+       "rotate_x": [
+        0.769
+       ]
+      },
+      {
+       "translate": [
+        -35.7,
+        5.0,
+        -29.79
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.075,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        1.225
+       ]
+      },
+      {
+       "rotate_x": [
+        0.801
+       ]
+      },
+      {
+       "translate": [
+        -35.7,
+        5.0,
+        -29.79
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.075,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        2.095
+       ]
+      },
+      {
+       "rotate_x": [
+        0.364
+       ]
+      },
+      {
+       "translate": [
+        -35.7,
+        5.0,
+        -29.79
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.075,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        1.738
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.286
+       ]
+      },
+      {
+       "translate": [
+        -35.7,
+        5.0,
+        -29.79
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.075,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        0.363
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.769
+       ]
+      },
+      {
+       "translate": [
+        -35.7,
+        5.0,
+        -29.79
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.075,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.225
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.801
+       ]
+      },
+      {
+       "translate": [
+        -35.7,
+        5.0,
+        -29.79
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.075,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -2.095
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.364
+       ]
+      },
+      {
+       "translate": [
+        -35.7,
+        5.0,
+        -29.79
+       ]
+      }
+     ]
+    },
+    {
+     "time": 4.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.075,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.738
+       ]
+      },
+      {
+       "rotate_x": [
+        0.286
+       ]
+      },
+      {
+       "translate": [
+        -35.7,
+        5.0,
+        -29.79
+       ]
+      }
+     ]
+    }
+   ],
+   "material": {
+    "texture": "../mojang_textures/house/atlas.png",
+    "Ks": [
+     0,
+     0,
+     0
+    ],
+    "exponent": 1.0
+   }
+  },
+  {
+   "filename": "bamboo.json",
+   "transform_keyframes": [
+    {
+     "time": 0.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.06,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        -0.685
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.847
+       ]
+      },
+      {
+       "translate": [
+        -47.58,
+        5.0,
+        -26.15
+       ]
+      }
+     ]
+    },
+    {
+     "time": 0.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.06,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.904
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.564
+       ]
+      },
+      {
+       "translate": [
+        -47.58,
+        5.0,
+        -26.15
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.06,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        -2.007
+       ]
+      },
+      {
+       "rotate_x": [
+        0.049
+       ]
+      },
+      {
+       "translate": [
+        -47.58,
+        5.0,
+        -26.15
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.06,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        -0.935
+       ]
+      },
+      {
+       "rotate_x": [
+        0.634
+       ]
+      },
+      {
+       "translate": [
+        -47.58,
+        5.0,
+        -26.15
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.06,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        0.685
+       ]
+      },
+      {
+       "rotate_x": [
+        0.847
+       ]
+      },
+      {
+       "translate": [
+        -47.58,
+        5.0,
+        -26.15
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.06,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        1.904
+       ]
+      },
+      {
+       "rotate_x": [
+        0.564
+       ]
+      },
+      {
+       "translate": [
+        -47.58,
+        5.0,
+        -26.15
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.06,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        2.007
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.049
+       ]
+      },
+      {
+       "translate": [
+        -47.58,
+        5.0,
+        -26.15
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.06,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        0.935
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.634
+       ]
+      },
+      {
+       "translate": [
+        -47.58,
+        5.0,
+        -26.15
+       ]
+      }
+     ]
+    },
+    {
+     "time": 4.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.06,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        -0.685
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.847
+       ]
+      },
+      {
+       "translate": [
+        -47.58,
+        5.0,
+        -26.15
+       ]
+      }
+     ]
+    }
+   ],
+   "material": {
+    "texture": "../mojang_textures/house/atlas.png",
+    "Ks": [
+     0,
+     0,
+     0
+    ],
+    "exponent": 1.0
+   }
+  },
+  {
+   "filename": "bamboo.json",
+   "transform_keyframes": [
+    {
+     "time": 0.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.974,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        0.463
+       ]
+      },
+      {
+       "rotate_x": [
+        1.167
+       ]
+      },
+      {
+       "translate": [
+        -32.24,
+        5.0,
+        -30.4
+       ]
+      }
+     ]
+    },
+    {
+     "time": 0.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.974,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        2.378
+       ]
+      },
+      {
+       "rotate_x": [
+        0.919
+       ]
+      },
+      {
+       "translate": [
+        -32.24,
+        5.0,
+        -30.4
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.974,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        2.9
+       ]
+      },
+      {
+       "rotate_x": [
+        0.132
+       ]
+      },
+      {
+       "translate": [
+        -32.24,
+        5.0,
+        -30.4
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.974,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        1.723
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.732
+       ]
+      },
+      {
+       "translate": [
+        -32.24,
+        5.0,
+        -30.4
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.974,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        -0.463
+       ]
+      },
+      {
+       "rotate_x": [
+        -1.167
+       ]
+      },
+      {
+       "translate": [
+        -32.24,
+        5.0,
+        -30.4
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.974,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        -2.378
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.919
+       ]
+      },
+      {
+       "translate": [
+        -32.24,
+        5.0,
+        -30.4
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.974,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        -2.9
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.132
+       ]
+      },
+      {
+       "translate": [
+        -32.24,
+        5.0,
+        -30.4
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.974,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.723
+       ]
+      },
+      {
+       "rotate_x": [
+        0.732
+       ]
+      },
+      {
+       "translate": [
+        -32.24,
+        5.0,
+        -30.4
+       ]
+      }
+     ]
+    },
+    {
+     "time": 4.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.974,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        0.463
+       ]
+      },
+      {
+       "rotate_x": [
+        1.167
+       ]
+      },
+      {
+       "translate": [
+        -32.24,
+        5.0,
+        -30.4
+       ]
+      }
+     ]
+    }
+   ],
+   "material": {
+    "texture": "../mojang_textures/house/atlas.png",
+    "Ks": [
+     0,
+     0,
+     0
+    ],
+    "exponent": 1.0
+   }
+  },
+  {
+   "filename": "bamboo.json",
+   "transform_keyframes": [
+    {
+     "time": 0.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.808,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        -3.149
+       ]
+      },
+      {
+       "rotate_x": [
+        0.142
+       ]
+      },
+      {
+       "translate": [
+        -38.17,
+        5.0,
+        -28.7
+       ]
+      }
+     ]
+    },
+    {
+     "time": 0.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.808,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.348
+       ]
+      },
+      {
+       "rotate_x": [
+        1.053
+       ]
+      },
+      {
+       "translate": [
+        -38.17,
+        5.0,
+        -28.7
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.808,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        1.242
+       ]
+      },
+      {
+       "rotate_x": [
+        1.346
+       ]
+      },
+      {
+       "translate": [
+        -38.17,
+        5.0,
+        -28.7
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.808,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        3.105
+       ]
+      },
+      {
+       "rotate_x": [
+        0.852
+       ]
+      },
+      {
+       "translate": [
+        -38.17,
+        5.0,
+        -28.7
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.808,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        3.149
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.142
+       ]
+      },
+      {
+       "translate": [
+        -38.17,
+        5.0,
+        -28.7
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.808,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        1.348
+       ]
+      },
+      {
+       "rotate_x": [
+        -1.053
+       ]
+      },
+      {
+       "translate": [
+        -38.17,
+        5.0,
+        -28.7
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.808,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.242
+       ]
+      },
+      {
+       "rotate_x": [
+        -1.346
+       ]
+      },
+      {
+       "translate": [
+        -38.17,
+        5.0,
+        -28.7
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.808,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        -3.105
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.852
+       ]
+      },
+      {
+       "translate": [
+        -38.17,
+        5.0,
+        -28.7
+       ]
+      }
+     ]
+    },
+    {
+     "time": 4.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.808,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        -3.149
+       ]
+      },
+      {
+       "rotate_x": [
+        0.142
+       ]
+      },
+      {
+       "translate": [
+        -38.17,
+        5.0,
+        -28.7
+       ]
+      }
+     ]
+    }
+   ],
+   "material": {
+    "texture": "../mojang_textures/house/atlas.png",
+    "Ks": [
+     0,
+     0,
+     0
+    ],
+    "exponent": 1.0
+   }
+  },
+  {
+   "filename": "bamboo.json",
+   "transform_keyframes": [
+    {
+     "time": 0.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.895,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -0.102
+       ]
+      },
+      {
+       "rotate_x": [
+        -1.07
+       ]
+      },
+      {
+       "translate": [
+        -44.71,
+        5.0,
+        -30.81
+       ]
+      }
+     ]
+    },
+    {
+     "time": 0.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.895,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -2.015
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.937
+       ]
+      },
+      {
+       "translate": [
+        -44.71,
+        5.0,
+        -30.81
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.895,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -2.747
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.255
+       ]
+      },
+      {
+       "translate": [
+        -44.71,
+        5.0,
+        -30.81
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.895,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.871
+       ]
+      },
+      {
+       "rotate_x": [
+        0.576
+       ]
+      },
+      {
+       "translate": [
+        -44.71,
+        5.0,
+        -30.81
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.895,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        0.102
+       ]
+      },
+      {
+       "rotate_x": [
+        1.07
+       ]
+      },
+      {
+       "translate": [
+        -44.71,
+        5.0,
+        -30.81
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.895,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        2.015
+       ]
+      },
+      {
+       "rotate_x": [
+        0.937
+       ]
+      },
+      {
+       "translate": [
+        -44.71,
+        5.0,
+        -30.81
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.895,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        2.747
+       ]
+      },
+      {
+       "rotate_x": [
+        0.255
+       ]
+      },
+      {
+       "translate": [
+        -44.71,
+        5.0,
+        -30.81
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.895,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        1.871
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.576
+       ]
+      },
+      {
+       "translate": [
+        -44.71,
+        5.0,
+        -30.81
+       ]
+      }
+     ]
+    },
+    {
+     "time": 4.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.895,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -0.102
+       ]
+      },
+      {
+       "rotate_x": [
+        -1.07
+       ]
+      },
+      {
+       "translate": [
+        -44.71,
+        5.0,
+        -30.81
+       ]
+      }
+     ]
+    }
+   ],
+   "material": {
+    "texture": "../mojang_textures/house/atlas.png",
+    "Ks": [
+     0,
+     0,
+     0
+    ],
+    "exponent": 1.0
+   }
+  },
+  {
+   "filename": "bamboo.json",
+   "transform_keyframes": [
+    {
+     "time": 0.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.991,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        1.288
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.501
+       ]
+      },
+      {
+       "translate": [
+        -49.1,
+        5.0,
+        -29.73
+       ]
+      }
+     ]
+    },
+    {
+     "time": 0.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.991,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -0.26
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.83
+       ]
+      },
+      {
+       "translate": [
+        -49.1,
+        5.0,
+        -29.73
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.991,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.656
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.674
+       ]
+      },
+      {
+       "translate": [
+        -49.1,
+        5.0,
+        -29.73
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.991,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -2.082
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.123
+       ]
+      },
+      {
+       "translate": [
+        -49.1,
+        5.0,
+        -29.73
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.991,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.288
+       ]
+      },
+      {
+       "rotate_x": [
+        0.501
+       ]
+      },
+      {
+       "translate": [
+        -49.1,
+        5.0,
+        -29.73
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.991,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        0.26
+       ]
+      },
+      {
+       "rotate_x": [
+        0.83
+       ]
+      },
+      {
+       "translate": [
+        -49.1,
+        5.0,
+        -29.73
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.991,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        1.656
+       ]
+      },
+      {
+       "rotate_x": [
+        0.674
+       ]
+      },
+      {
+       "translate": [
+        -49.1,
+        5.0,
+        -29.73
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.991,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        2.082
+       ]
+      },
+      {
+       "rotate_x": [
+        0.123
+       ]
+      },
+      {
+       "translate": [
+        -49.1,
+        5.0,
+        -29.73
+       ]
+      }
+     ]
+    },
+    {
+     "time": 4.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.991,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        1.288
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.501
+       ]
+      },
+      {
+       "translate": [
+        -49.1,
+        5.0,
+        -29.73
+       ]
+      }
+     ]
+    }
+   ],
+   "material": {
+    "texture": "../mojang_textures/house/atlas.png",
+    "Ks": [
+     0,
+     0,
+     0
+    ],
+    "exponent": 1.0
+   }
+  },
+  {
+   "filename": "bamboo.json",
+   "transform_keyframes": [
+    {
+     "time": 0.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.885,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        1.698
+       ]
+      },
+      {
+       "rotate_x": [
+        1.101
+       ]
+      },
+      {
+       "translate": [
+        -56.55,
+        5.0,
+        -26.89
+       ]
+      }
+     ]
+    },
+    {
+     "time": 0.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.885,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        2.888
+       ]
+      },
+      {
+       "rotate_x": [
+        0.497
+       ]
+      },
+      {
+       "translate": [
+        -56.55,
+        5.0,
+        -26.89
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.885,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        2.386
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.399
+       ]
+      },
+      {
+       "translate": [
+        -56.55,
+        5.0,
+        -26.89
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.885,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        0.486
+       ]
+      },
+      {
+       "rotate_x": [
+        -1.061
+       ]
+      },
+      {
+       "translate": [
+        -56.55,
+        5.0,
+        -26.89
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.885,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.698
+       ]
+      },
+      {
+       "rotate_x": [
+        -1.101
+       ]
+      },
+      {
+       "translate": [
+        -56.55,
+        5.0,
+        -26.89
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.885,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -2.888
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.497
+       ]
+      },
+      {
+       "translate": [
+        -56.55,
+        5.0,
+        -26.89
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.885,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -2.386
+       ]
+      },
+      {
+       "rotate_x": [
+        0.399
+       ]
+      },
+      {
+       "translate": [
+        -56.55,
+        5.0,
+        -26.89
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.885,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -0.486
+       ]
+      },
+      {
+       "rotate_x": [
+        1.061
+       ]
+      },
+      {
+       "translate": [
+        -56.55,
+        5.0,
+        -26.89
+       ]
+      }
+     ]
+    },
+    {
+     "time": 4.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.885,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        1.698
+       ]
+      },
+      {
+       "rotate_x": [
+        1.101
+       ]
+      },
+      {
+       "translate": [
+        -56.55,
+        5.0,
+        -26.89
+       ]
+      }
+     ]
+    }
+   ],
+   "material": {
+    "texture": "../mojang_textures/house/atlas.png",
+    "Ks": [
+     0,
+     0,
+     0
+    ],
+    "exponent": 1.0
+   }
+  },
+  {
+   "filename": "bamboo.json",
+   "transform_keyframes": [
+    {
+     "time": 0.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.893,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        -2.743
+       ]
+      },
+      {
+       "rotate_x": [
+        0.124
+       ]
+      },
+      {
+       "translate": [
+        -38.27,
+        5.0,
+        -31.07
+       ]
+      }
+     ]
+    },
+    {
+     "time": 0.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.893,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.174
+       ]
+      },
+      {
+       "rotate_x": [
+        0.917
+       ]
+      },
+      {
+       "translate": [
+        -38.27,
+        5.0,
+        -31.07
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.893,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        1.082
+       ]
+      },
+      {
+       "rotate_x": [
+        1.173
+       ]
+      },
+      {
+       "translate": [
+        -38.27,
+        5.0,
+        -31.07
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.893,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        2.705
+       ]
+      },
+      {
+       "rotate_x": [
+        0.742
+       ]
+      },
+      {
+       "translate": [
+        -38.27,
+        5.0,
+        -31.07
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.893,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        2.743
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.124
+       ]
+      },
+      {
+       "translate": [
+        -38.27,
+        5.0,
+        -31.07
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.893,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        1.174
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.917
+       ]
+      },
+      {
+       "translate": [
+        -38.27,
+        5.0,
+        -31.07
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.893,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.082
+       ]
+      },
+      {
+       "rotate_x": [
+        -1.173
+       ]
+      },
+      {
+       "translate": [
+        -38.27,
+        5.0,
+        -31.07
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.893,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        -2.705
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.742
+       ]
+      },
+      {
+       "translate": [
+        -38.27,
+        5.0,
+        -31.07
+       ]
+      }
+     ]
+    },
+    {
+     "time": 4.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.893,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        -2.743
+       ]
+      },
+      {
+       "rotate_x": [
+        0.124
+       ]
+      },
+      {
+       "translate": [
+        -38.27,
+        5.0,
+        -31.07
+       ]
+      }
+     ]
+    }
+   ],
+   "material": {
+    "texture": "../mojang_textures/house/atlas.png",
+    "Ks": [
+     0,
+     0,
+     0
+    ],
+    "exponent": 1.0
+   }
+  },
+  {
+   "filename": "bamboo.json",
+   "transform_keyframes": [
+    {
+     "time": 0.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.795,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        -0.173
+       ]
+      },
+      {
+       "rotate_x": [
+        0.865
+       ]
+      },
+      {
+       "translate": [
+        -35.89,
+        5.0,
+        -26.49
+       ]
+      }
+     ]
+    },
+    {
+     "time": 0.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.795,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        1.498
+       ]
+      },
+      {
+       "rotate_x": [
+        0.832
+       ]
+      },
+      {
+       "translate": [
+        -35.89,
+        5.0,
+        -26.49
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.795,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        2.292
+       ]
+      },
+      {
+       "rotate_x": [
+        0.312
+       ]
+      },
+      {
+       "translate": [
+        -35.89,
+        5.0,
+        -26.49
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.795,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        1.743
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.391
+       ]
+      },
+      {
+       "translate": [
+        -35.89,
+        5.0,
+        -26.49
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.795,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        0.173
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.865
+       ]
+      },
+      {
+       "translate": [
+        -35.89,
+        5.0,
+        -26.49
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.795,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.498
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.832
+       ]
+      },
+      {
+       "translate": [
+        -35.89,
+        5.0,
+        -26.49
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.795,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        -2.292
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.312
+       ]
+      },
+      {
+       "translate": [
+        -35.89,
+        5.0,
+        -26.49
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.795,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.743
+       ]
+      },
+      {
+       "rotate_x": [
+        0.391
+       ]
+      },
+      {
+       "translate": [
+        -35.89,
+        5.0,
+        -26.49
+       ]
+      }
+     ]
+    },
+    {
+     "time": 4.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.795,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        -0.173
+       ]
+      },
+      {
+       "rotate_x": [
+        0.865
+       ]
+      },
+      {
+       "translate": [
+        -35.89,
+        5.0,
+        -26.49
+       ]
+      }
+     ]
+    }
+   ],
+   "material": {
+    "texture": "../mojang_textures/house/atlas.png",
+    "Ks": [
+     0,
+     0,
+     0
+    ],
+    "exponent": 1.0
+   }
+  },
+  {
+   "filename": "bamboo.json",
+   "transform_keyframes": [
+    {
+     "time": 0.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.777,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        1.771
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.298
+       ]
+      },
+      {
+       "translate": [
+        -50.81,
+        5.0,
+        -29.61
+       ]
+      }
+     ]
+    },
+    {
+     "time": 0.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.777,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        0.358
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.789
+       ]
+      },
+      {
+       "translate": [
+        -50.81,
+        5.0,
+        -29.61
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.777,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.265
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.818
+       ]
+      },
+      {
+       "translate": [
+        -50.81,
+        5.0,
+        -29.61
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.777,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -2.147
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.368
+       ]
+      },
+      {
+       "translate": [
+        -50.81,
+        5.0,
+        -29.61
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.777,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.771
+       ]
+      },
+      {
+       "rotate_x": [
+        0.298
+       ]
+      },
+      {
+       "translate": [
+        -50.81,
+        5.0,
+        -29.61
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.777,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -0.358
+       ]
+      },
+      {
+       "rotate_x": [
+        0.789
+       ]
+      },
+      {
+       "translate": [
+        -50.81,
+        5.0,
+        -29.61
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.777,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        1.265
+       ]
+      },
+      {
+       "rotate_x": [
+        0.818
+       ]
+      },
+      {
+       "translate": [
+        -50.81,
+        5.0,
+        -29.61
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.777,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        2.147
+       ]
+      },
+      {
+       "rotate_x": [
+        0.368
+       ]
+      },
+      {
+       "translate": [
+        -50.81,
+        5.0,
+        -29.61
+       ]
+      }
+     ]
+    },
+    {
+     "time": 4.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.777,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        1.771
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.298
+       ]
+      },
+      {
+       "translate": [
+        -50.81,
+        5.0,
+        -29.61
+       ]
+      }
+     ]
+    }
+   ],
+   "material": {
+    "texture": "../mojang_textures/house/atlas.png",
+    "Ks": [
+     0,
+     0,
+     0
+    ],
+    "exponent": 1.0
+   }
+  },
+  {
+   "filename": "bamboo.json",
+   "transform_keyframes": [
+    {
+     "time": 0.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.919,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -2.816
+       ]
+      },
+      {
+       "rotate_x": [
+        0.416
+       ]
+      },
+      {
+       "translate": [
+        -36.46,
+        5.0,
+        -31.37
+       ]
+      }
+     ]
+    },
+    {
+     "time": 0.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.919,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -0.675
+       ]
+      },
+      {
+       "rotate_x": [
+        1.203
+       ]
+      },
+      {
+       "translate": [
+        -36.46,
+        5.0,
+        -31.37
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.919,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        1.861
+       ]
+      },
+      {
+       "rotate_x": [
+        1.285
+       ]
+      },
+      {
+       "translate": [
+        -36.46,
+        5.0,
+        -31.37
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.919,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        3.308
+       ]
+      },
+      {
+       "rotate_x": [
+        0.614
+       ]
+      },
+      {
+       "translate": [
+        -36.46,
+        5.0,
+        -31.37
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.919,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        2.816
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.416
+       ]
+      },
+      {
+       "translate": [
+        -36.46,
+        5.0,
+        -31.37
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.919,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        0.675
+       ]
+      },
+      {
+       "rotate_x": [
+        -1.203
+       ]
+      },
+      {
+       "translate": [
+        -36.46,
+        5.0,
+        -31.37
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.919,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.861
+       ]
+      },
+      {
+       "rotate_x": [
+        -1.285
+       ]
+      },
+      {
+       "translate": [
+        -36.46,
+        5.0,
+        -31.37
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.919,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -3.308
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.614
+       ]
+      },
+      {
+       "translate": [
+        -36.46,
+        5.0,
+        -31.37
+       ]
+      }
+     ]
+    },
+    {
+     "time": 4.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.919,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -2.816
+       ]
+      },
+      {
+       "rotate_x": [
+        0.416
+       ]
+      },
+      {
+       "translate": [
+        -36.46,
+        5.0,
+        -31.37
+       ]
+      }
+     ]
+    }
+   ],
+   "material": {
+    "texture": "../mojang_textures/house/atlas.png",
+    "Ks": [
+     0,
+     0,
+     0
+    ],
+    "exponent": 1.0
+   }
+  },
+  {
+   "filename": "bamboo.json",
+   "transform_keyframes": [
+    {
+     "time": 0.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.755,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        2.847
+       ]
+      },
+      {
+       "rotate_x": [
+        0.281
+       ]
+      },
+      {
+       "translate": [
+        -52.33,
+        5.0,
+        -25.48
+       ]
+      }
+     ]
+    },
+    {
+     "time": 0.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.755,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        1.969
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.582
+       ]
+      },
+      {
+       "translate": [
+        -52.33,
+        5.0,
+        -25.48
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.755,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -0.063
+       ]
+      },
+      {
+       "rotate_x": [
+        -1.104
+       ]
+      },
+      {
+       "translate": [
+        -52.33,
+        5.0,
+        -25.48
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.755,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -2.057
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.979
+       ]
+      },
+      {
+       "translate": [
+        -52.33,
+        5.0,
+        -25.48
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.755,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -2.847
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.281
+       ]
+      },
+      {
+       "translate": [
+        -52.33,
+        5.0,
+        -25.48
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.755,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.969
+       ]
+      },
+      {
+       "rotate_x": [
+        0.582
+       ]
+      },
+      {
+       "translate": [
+        -52.33,
+        5.0,
+        -25.48
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.755,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        0.063
+       ]
+      },
+      {
+       "rotate_x": [
+        1.104
+       ]
+      },
+      {
+       "translate": [
+        -52.33,
+        5.0,
+        -25.48
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.755,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        2.057
+       ]
+      },
+      {
+       "rotate_x": [
+        0.979
+       ]
+      },
+      {
+       "translate": [
+        -52.33,
+        5.0,
+        -25.48
+       ]
+      }
+     ]
+    },
+    {
+     "time": 4.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.755,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        2.847
+       ]
+      },
+      {
+       "rotate_x": [
+        0.281
+       ]
+      },
+      {
+       "translate": [
+        -52.33,
+        5.0,
+        -25.48
+       ]
+      }
+     ]
+    }
+   ],
+   "material": {
+    "texture": "../mojang_textures/house/atlas.png",
+    "Ks": [
+     0,
+     0,
+     0
+    ],
+    "exponent": 1.0
+   }
+  },
+  {
+   "filename": "bamboo.json",
+   "transform_keyframes": [
+    {
+     "time": 0.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.768,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        1.571
+       ]
+      },
+      {
+       "rotate_x": [
+        1.322
+       ]
+      },
+      {
+       "translate": [
+        -33.65,
+        5.0,
+        -27.69
+       ]
+      }
+     ]
+    },
+    {
+     "time": 0.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.768,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        3.228
+       ]
+      },
+      {
+       "rotate_x": [
+        0.733
+       ]
+      },
+      {
+       "translate": [
+        -33.65,
+        5.0,
+        -27.69
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.768,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        2.994
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.285
+       ]
+      },
+      {
+       "translate": [
+        -33.65,
+        5.0,
+        -27.69
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.768,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        1.007
+       ]
+      },
+      {
+       "rotate_x": [
+        -1.136
+       ]
+      },
+      {
+       "translate": [
+        -33.65,
+        5.0,
+        -27.69
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.768,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.571
+       ]
+      },
+      {
+       "rotate_x": [
+        -1.322
+       ]
+      },
+      {
+       "translate": [
+        -33.65,
+        5.0,
+        -27.69
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.768,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        -3.228
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.733
+       ]
+      },
+      {
+       "translate": [
+        -33.65,
+        5.0,
+        -27.69
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.768,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        -2.994
+       ]
+      },
+      {
+       "rotate_x": [
+        0.285
+       ]
+      },
+      {
+       "translate": [
+        -33.65,
+        5.0,
+        -27.69
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.768,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.007
+       ]
+      },
+      {
+       "rotate_x": [
+        1.136
+       ]
+      },
+      {
+       "translate": [
+        -33.65,
+        5.0,
+        -27.69
+       ]
+      }
+     ]
+    },
+    {
+     "time": 4.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.768,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        1.571
+       ]
+      },
+      {
+       "rotate_x": [
+        1.322
+       ]
+      },
+      {
+       "translate": [
+        -33.65,
+        5.0,
+        -27.69
+       ]
+      }
+     ]
+    }
+   ],
+   "material": {
+    "texture": "../mojang_textures/house/atlas.png",
+    "Ks": [
+     0,
+     0,
+     0
+    ],
+    "exponent": 1.0
+   }
+  },
+  {
+   "filename": "bamboo.json",
+   "transform_keyframes": [
+    {
+     "time": 0.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.891,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        2.636
+       ]
+      },
+      {
+       "rotate_x": [
+        0.664
+       ]
+      },
+      {
+       "translate": [
+        -51.16,
+        5.0,
+        -32.48
+       ]
+      }
+     ]
+    },
+    {
+     "time": 0.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.891,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        2.565
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.174
+       ]
+      },
+      {
+       "translate": [
+        -51.16,
+        5.0,
+        -32.48
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.891,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        0.991
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.91
+       ]
+      },
+      {
+       "translate": [
+        -51.16,
+        5.0,
+        -32.48
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.891,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.163
+       ]
+      },
+      {
+       "rotate_x": [
+        -1.113
+       ]
+      },
+      {
+       "translate": [
+        -51.16,
+        5.0,
+        -32.48
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.891,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -2.636
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.664
+       ]
+      },
+      {
+       "translate": [
+        -51.16,
+        5.0,
+        -32.48
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.891,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -2.565
+       ]
+      },
+      {
+       "rotate_x": [
+        0.174
+       ]
+      },
+      {
+       "translate": [
+        -51.16,
+        5.0,
+        -32.48
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.891,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -0.991
+       ]
+      },
+      {
+       "rotate_x": [
+        0.91
+       ]
+      },
+      {
+       "translate": [
+        -51.16,
+        5.0,
+        -32.48
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.891,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        1.163
+       ]
+      },
+      {
+       "rotate_x": [
+        1.113
+       ]
+      },
+      {
+       "translate": [
+        -51.16,
+        5.0,
+        -32.48
+       ]
+      }
+     ]
+    },
+    {
+     "time": 4.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.891,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        2.636
+       ]
+      },
+      {
+       "rotate_x": [
+        0.664
+       ]
+      },
+      {
+       "translate": [
+        -51.16,
+        5.0,
+        -32.48
+       ]
+      }
+     ]
+    }
+   ],
+   "material": {
+    "texture": "../mojang_textures/house/atlas.png",
+    "Ks": [
+     0,
+     0,
+     0
+    ],
+    "exponent": 1.0
+   }
+  },
+  {
+   "filename": "bamboo.json",
+   "transform_keyframes": [
+    {
+     "time": 0.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.787,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -0.746
+       ]
+      },
+      {
+       "rotate_x": [
+        -1.005
+       ]
+      },
+      {
+       "translate": [
+        -44.79,
+        5.0,
+        -26.81
+       ]
+      }
+     ]
+    },
+    {
+     "time": 0.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.787,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -2.225
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.689
+       ]
+      },
+      {
+       "translate": [
+        -44.79,
+        5.0,
+        -26.81
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.787,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -2.401
+       ]
+      },
+      {
+       "rotate_x": [
+        0.031
+       ]
+      },
+      {
+       "translate": [
+        -44.79,
+        5.0,
+        -26.81
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.787,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.171
+       ]
+      },
+      {
+       "rotate_x": [
+        0.732
+       ]
+      },
+      {
+       "translate": [
+        -44.79,
+        5.0,
+        -26.81
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.787,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        0.746
+       ]
+      },
+      {
+       "rotate_x": [
+        1.005
+       ]
+      },
+      {
+       "translate": [
+        -44.79,
+        5.0,
+        -26.81
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.787,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        2.225
+       ]
+      },
+      {
+       "rotate_x": [
+        0.689
+       ]
+      },
+      {
+       "translate": [
+        -44.79,
+        5.0,
+        -26.81
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.787,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        2.401
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.031
+       ]
+      },
+      {
+       "translate": [
+        -44.79,
+        5.0,
+        -26.81
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.787,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        1.171
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.732
+       ]
+      },
+      {
+       "translate": [
+        -44.79,
+        5.0,
+        -26.81
+       ]
+      }
+     ]
+    },
+    {
+     "time": 4.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.787,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -0.746
+       ]
+      },
+      {
+       "rotate_x": [
+        -1.005
+       ]
+      },
+      {
+       "translate": [
+        -44.79,
+        5.0,
+        -26.81
+       ]
+      }
+     ]
+    }
+   ],
+   "material": {
+    "texture": "../mojang_textures/house/atlas.png",
+    "Ks": [
+     0,
+     0,
+     0
+    ],
+    "exponent": 1.0
+   }
+  },
+  {
+   "filename": "bamboo.json",
+   "transform_keyframes": [
+    {
+     "time": 0.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.062,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        1.716
+       ]
+      },
+      {
+       "rotate_x": [
+        0.602
+       ]
+      },
+      {
+       "translate": [
+        -56.99,
+        5.0,
+        -24.55
+       ]
+      }
+     ]
+    },
+    {
+     "time": 0.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.062,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        1.981
+       ]
+      },
+      {
+       "rotate_x": [
+        0.04
+       ]
+      },
+      {
+       "translate": [
+        -56.99,
+        5.0,
+        -24.55
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.062,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        1.086
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.545
+       ]
+      },
+      {
+       "translate": [
+        -56.99,
+        5.0,
+        -24.55
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.062,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -0.446
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.811
+       ]
+      },
+      {
+       "translate": [
+        -56.99,
+        5.0,
+        -24.55
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.062,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.716
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.602
+       ]
+      },
+      {
+       "translate": [
+        -56.99,
+        5.0,
+        -24.55
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.062,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.981
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.04
+       ]
+      },
+      {
+       "translate": [
+        -56.99,
+        5.0,
+        -24.55
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.062,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.086
+       ]
+      },
+      {
+       "rotate_x": [
+        0.545
+       ]
+      },
+      {
+       "translate": [
+        -56.99,
+        5.0,
+        -24.55
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.062,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        0.446
+       ]
+      },
+      {
+       "rotate_x": [
+        0.811
+       ]
+      },
+      {
+       "translate": [
+        -56.99,
+        5.0,
+        -24.55
+       ]
+      }
+     ]
+    },
+    {
+     "time": 4.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.062,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        1.716
+       ]
+      },
+      {
+       "rotate_x": [
+        0.602
+       ]
+      },
+      {
+       "translate": [
+        -56.99,
+        5.0,
+        -24.55
+       ]
+      }
+     ]
+    }
+   ],
+   "material": {
+    "texture": "../mojang_textures/house/atlas.png",
+    "Ks": [
+     0,
+     0,
+     0
+    ],
+    "exponent": 1.0
+   }
+  },
+  {
+   "filename": "bamboo.json",
+   "transform_keyframes": [
+    {
+     "time": 0.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.959,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        2.007
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.549
+       ]
+      },
+      {
+       "translate": [
+        -46.1,
+        5.0,
+        -32.2
+       ]
+      }
+     ]
+    },
+    {
+     "time": 0.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.959,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        0.018
+       ]
+      },
+      {
+       "rotate_x": [
+        -1.085
+       ]
+      },
+      {
+       "translate": [
+        -46.1,
+        5.0,
+        -32.2
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.959,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.981
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.986
+       ]
+      },
+      {
+       "translate": [
+        -46.1,
+        5.0,
+        -32.2
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.959,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        -2.82
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.309
+       ]
+      },
+      {
+       "translate": [
+        -46.1,
+        5.0,
+        -32.2
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.959,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        -2.007
+       ]
+      },
+      {
+       "rotate_x": [
+        0.549
+       ]
+      },
+      {
+       "translate": [
+        -46.1,
+        5.0,
+        -32.2
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.959,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        -0.018
+       ]
+      },
+      {
+       "rotate_x": [
+        1.085
+       ]
+      },
+      {
+       "translate": [
+        -46.1,
+        5.0,
+        -32.2
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.959,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        1.981
+       ]
+      },
+      {
+       "rotate_x": [
+        0.986
+       ]
+      },
+      {
+       "translate": [
+        -46.1,
+        5.0,
+        -32.2
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.959,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        2.82
+       ]
+      },
+      {
+       "rotate_x": [
+        0.309
+       ]
+      },
+      {
+       "translate": [
+        -46.1,
+        5.0,
+        -32.2
+       ]
+      }
+     ]
+    },
+    {
+     "time": 4.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.959,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        2.007
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.549
+       ]
+      },
+      {
+       "translate": [
+        -46.1,
+        5.0,
+        -32.2
+       ]
+      }
+     ]
+    }
+   ],
+   "material": {
+    "texture": "../mojang_textures/house/atlas.png",
+    "Ks": [
+     0,
+     0,
+     0
+    ],
+    "exponent": 1.0
+   }
+  },
+  {
+   "filename": "bamboo.json",
+   "transform_keyframes": [
+    {
+     "time": 0.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.88,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        1.103
+       ]
+      },
+      {
+       "rotate_x": [
+        -1.143
+       ]
+      },
+      {
+       "translate": [
+        -46.36,
+        5.0,
+        -29.48
+       ]
+      }
+     ]
+    },
+    {
+     "time": 0.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.88,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.534
+       ]
+      },
+      {
+       "rotate_x": [
+        -1.357
+       ]
+      },
+      {
+       "translate": [
+        -46.36,
+        5.0,
+        -29.48
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.88,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -3.273
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.775
+       ]
+      },
+      {
+       "translate": [
+        -46.36,
+        5.0,
+        -29.48
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.88,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -3.094
+       ]
+      },
+      {
+       "rotate_x": [
+        0.26
+       ]
+      },
+      {
+       "translate": [
+        -46.36,
+        5.0,
+        -29.48
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.88,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.103
+       ]
+      },
+      {
+       "rotate_x": [
+        1.143
+       ]
+      },
+      {
+       "translate": [
+        -46.36,
+        5.0,
+        -29.48
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.88,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        1.534
+       ]
+      },
+      {
+       "rotate_x": [
+        1.357
+       ]
+      },
+      {
+       "translate": [
+        -46.36,
+        5.0,
+        -29.48
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.88,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        3.273
+       ]
+      },
+      {
+       "rotate_x": [
+        0.775
+       ]
+      },
+      {
+       "translate": [
+        -46.36,
+        5.0,
+        -29.48
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.88,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        3.094
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.26
+       ]
+      },
+      {
+       "translate": [
+        -46.36,
+        5.0,
+        -29.48
+       ]
+      }
+     ]
+    },
+    {
+     "time": 4.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.88,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        1.103
+       ]
+      },
+      {
+       "rotate_x": [
+        -1.143
+       ]
+      },
+      {
+       "translate": [
+        -46.36,
+        5.0,
+        -29.48
+       ]
+      }
+     ]
+    }
+   ],
+   "material": {
+    "texture": "../mojang_textures/house/atlas.png",
+    "Ks": [
+     0,
+     0,
+     0
+    ],
+    "exponent": 1.0
+   }
+  },
+  {
+   "filename": "bamboo.json",
+   "transform_keyframes": [
+    {
+     "time": 0.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.073,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        0.981
+       ]
+      },
+      {
+       "rotate_x": [
+        0.893
+       ]
+      },
+      {
+       "translate": [
+        -33.51,
+        5.0,
+        -25.23
+       ]
+      }
+     ]
+    },
+    {
+     "time": 0.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.073,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        2.139
+       ]
+      },
+      {
+       "rotate_x": [
+        0.519
+       ]
+      },
+      {
+       "translate": [
+        -33.51,
+        5.0,
+        -25.23
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.073,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        2.045
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.159
+       ]
+      },
+      {
+       "translate": [
+        -33.51,
+        5.0,
+        -25.23
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.073,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        0.752
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.744
+       ]
+      },
+      {
+       "translate": [
+        -33.51,
+        5.0,
+        -25.23
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.073,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -0.981
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.893
+       ]
+      },
+      {
+       "translate": [
+        -33.51,
+        5.0,
+        -25.23
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.073,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -2.139
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.519
+       ]
+      },
+      {
+       "translate": [
+        -33.51,
+        5.0,
+        -25.23
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.073,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -2.045
+       ]
+      },
+      {
+       "rotate_x": [
+        0.159
+       ]
+      },
+      {
+       "translate": [
+        -33.51,
+        5.0,
+        -25.23
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.073,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -0.752
+       ]
+      },
+      {
+       "rotate_x": [
+        0.744
+       ]
+      },
+      {
+       "translate": [
+        -33.51,
+        5.0,
+        -25.23
+       ]
+      }
+     ]
+    },
+    {
+     "time": 4.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.073,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        0.981
+       ]
+      },
+      {
+       "rotate_x": [
+        0.893
+       ]
+      },
+      {
+       "translate": [
+        -33.51,
+        5.0,
+        -25.23
+       ]
+      }
+     ]
+    }
+   ],
+   "material": {
+    "texture": "../mojang_textures/house/atlas.png",
+    "Ks": [
+     0,
+     0,
+     0
+    ],
+    "exponent": 1.0
+   }
+  },
+  {
+   "filename": "bamboo.json",
+   "transform_keyframes": [
+    {
+     "time": 0.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.761,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.476
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.77
+       ]
+      },
+      {
+       "translate": [
+        -41.91,
+        5.0,
+        -29.39
+       ]
+      }
+     ]
+    },
+    {
+     "time": 0.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.761,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -2.167
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.262
+       ]
+      },
+      {
+       "translate": [
+        -41.91,
+        5.0,
+        -29.39
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.761,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.588
+       ]
+      },
+      {
+       "rotate_x": [
+        0.399
+       ]
+      },
+      {
+       "translate": [
+        -41.91,
+        5.0,
+        -29.39
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.761,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -0.079
+       ]
+      },
+      {
+       "rotate_x": [
+        0.827
+       ]
+      },
+      {
+       "translate": [
+        -41.91,
+        5.0,
+        -29.39
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.761,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        1.476
+       ]
+      },
+      {
+       "rotate_x": [
+        0.77
+       ]
+      },
+      {
+       "translate": [
+        -41.91,
+        5.0,
+        -29.39
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.761,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        2.167
+       ]
+      },
+      {
+       "rotate_x": [
+        0.262
+       ]
+      },
+      {
+       "translate": [
+        -41.91,
+        5.0,
+        -29.39
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.761,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        1.588
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.399
+       ]
+      },
+      {
+       "translate": [
+        -41.91,
+        5.0,
+        -29.39
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.761,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        0.079
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.827
+       ]
+      },
+      {
+       "translate": [
+        -41.91,
+        5.0,
+        -29.39
+       ]
+      }
+     ]
+    },
+    {
+     "time": 4.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.761,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.476
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.77
+       ]
+      },
+      {
+       "translate": [
+        -41.91,
+        5.0,
+        -29.39
+       ]
+      }
+     ]
+    }
+   ],
+   "material": {
+    "texture": "../mojang_textures/house/atlas.png",
+    "Ks": [
+     0,
+     0,
+     0
+    ],
+    "exponent": 1.0
+   }
+  },
+  {
+   "filename": "bamboo.json",
+   "transform_keyframes": [
+    {
+     "time": 0.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.014,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -0.826
+       ]
+      },
+      {
+       "rotate_x": [
+        0.62
+       ]
+      },
+      {
+       "translate": [
+        -33.23,
+        5.0,
+        -32.76
+       ]
+      }
+     ]
+    },
+    {
+     "time": 0.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.014,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        0.716
+       ]
+      },
+      {
+       "rotate_x": [
+        0.803
+       ]
+      },
+      {
+       "translate": [
+        -33.23,
+        5.0,
+        -32.76
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.014,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        1.838
+       ]
+      },
+      {
+       "rotate_x": [
+        0.515
+       ]
+      },
+      {
+       "translate": [
+        -33.23,
+        5.0,
+        -32.76
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.014,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        1.884
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.074
+       ]
+      },
+      {
+       "translate": [
+        -33.23,
+        5.0,
+        -32.76
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.014,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        0.826
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.62
+       ]
+      },
+      {
+       "translate": [
+        -33.23,
+        5.0,
+        -32.76
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.014,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -0.716
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.803
+       ]
+      },
+      {
+       "translate": [
+        -33.23,
+        5.0,
+        -32.76
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.014,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.838
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.515
+       ]
+      },
+      {
+       "translate": [
+        -33.23,
+        5.0,
+        -32.76
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.014,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.884
+       ]
+      },
+      {
+       "rotate_x": [
+        0.074
+       ]
+      },
+      {
+       "translate": [
+        -33.23,
+        5.0,
+        -32.76
+       ]
+      }
+     ]
+    },
+    {
+     "time": 4.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.014,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -0.826
+       ]
+      },
+      {
+       "rotate_x": [
+        0.62
+       ]
+      },
+      {
+       "translate": [
+        -33.23,
+        5.0,
+        -32.76
+       ]
+      }
+     ]
+    }
+   ],
+   "material": {
+    "texture": "../mojang_textures/house/atlas.png",
+    "Ks": [
+     0,
+     0,
+     0
+    ],
+    "exponent": 1.0
+   }
+  },
+  {
+   "filename": "bamboo.json",
+   "transform_keyframes": [
+    {
+     "time": 0.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.099,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        2.583
+       ]
+      },
+      {
+       "rotate_x": [
+        0.825
+       ]
+      },
+      {
+       "translate": [
+        -31.57,
+        5.0,
+        -25.74
+       ]
+      }
+     ]
+    },
+    {
+     "time": 0.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.099,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        2.833
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.013
+       ]
+      },
+      {
+       "translate": [
+        -31.57,
+        5.0,
+        -25.74
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.099,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        1.424
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.843
+       ]
+      },
+      {
+       "translate": [
+        -31.57,
+        5.0,
+        -25.74
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.099,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -0.82
+       ]
+      },
+      {
+       "rotate_x": [
+        -1.18
+       ]
+      },
+      {
+       "translate": [
+        -31.57,
+        5.0,
+        -25.74
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.099,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -2.583
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.825
+       ]
+      },
+      {
+       "translate": [
+        -31.57,
+        5.0,
+        -25.74
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.099,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -2.833
+       ]
+      },
+      {
+       "rotate_x": [
+        0.013
+       ]
+      },
+      {
+       "translate": [
+        -31.57,
+        5.0,
+        -25.74
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.099,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.424
+       ]
+      },
+      {
+       "rotate_x": [
+        0.843
+       ]
+      },
+      {
+       "translate": [
+        -31.57,
+        5.0,
+        -25.74
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.099,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        0.82
+       ]
+      },
+      {
+       "rotate_x": [
+        1.18
+       ]
+      },
+      {
+       "translate": [
+        -31.57,
+        5.0,
+        -25.74
+       ]
+      }
+     ]
+    },
+    {
+     "time": 4.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.099,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        2.583
+       ]
+      },
+      {
+       "rotate_x": [
+        0.825
+       ]
+      },
+      {
+       "translate": [
+        -31.57,
+        5.0,
+        -25.74
+       ]
+      }
+     ]
+    }
+   ],
+   "material": {
+    "texture": "../mojang_textures/house/atlas.png",
+    "Ks": [
+     0,
+     0,
+     0
+    ],
+    "exponent": 1.0
+   }
+  },
+  {
+   "filename": "bamboo.json",
+   "transform_keyframes": [
+    {
+     "time": 0.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.752,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        0.706
+       ]
+      },
+      {
+       "rotate_x": [
+        1.143
+       ]
+      },
+      {
+       "translate": [
+        18.24,
+        5.0,
+        -26.34
+       ]
+      }
+     ]
+    },
+    {
+     "time": 0.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.752,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        2.458
+       ]
+      },
+      {
+       "rotate_x": [
+        0.825
+       ]
+      },
+      {
+       "translate": [
+        18.24,
+        5.0,
+        -26.34
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.752,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        2.77
+       ]
+      },
+      {
+       "rotate_x": [
+        0.024
+       ]
+      },
+      {
+       "translate": [
+        18.24,
+        5.0,
+        -26.34
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.752,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        1.459
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.791
+       ]
+      },
+      {
+       "translate": [
+        18.24,
+        5.0,
+        -26.34
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.752,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        -0.706
+       ]
+      },
+      {
+       "rotate_x": [
+        -1.143
+       ]
+      },
+      {
+       "translate": [
+        18.24,
+        5.0,
+        -26.34
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.752,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        -2.458
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.825
+       ]
+      },
+      {
+       "translate": [
+        18.24,
+        5.0,
+        -26.34
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.752,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        -2.77
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.024
+       ]
+      },
+      {
+       "translate": [
+        18.24,
+        5.0,
+        -26.34
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.752,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.459
+       ]
+      },
+      {
+       "rotate_x": [
+        0.791
+       ]
+      },
+      {
+       "translate": [
+        18.24,
+        5.0,
+        -26.34
+       ]
+      }
+     ]
+    },
+    {
+     "time": 4.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.752,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        0.706
+       ]
+      },
+      {
+       "rotate_x": [
+        1.143
+       ]
+      },
+      {
+       "translate": [
+        18.24,
+        5.0,
+        -26.34
+       ]
+      }
+     ]
+    }
+   ],
+   "material": {
+    "texture": "../mojang_textures/house/atlas.png",
+    "Ks": [
+     0,
+     0,
+     0
+    ],
+    "exponent": 1.0
+   }
+  },
+  {
+   "filename": "bamboo.json",
+   "transform_keyframes": [
+    {
+     "time": 0.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.94,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        2.341
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.458
+       ]
+      },
+      {
+       "translate": [
+        27.23,
+        5.0,
+        -28.67
+       ]
+      }
+     ]
+    },
+    {
+     "time": 0.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.94,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        0.356
+       ]
+      },
+      {
+       "rotate_x": [
+        -1.1
+       ]
+      },
+      {
+       "translate": [
+        27.23,
+        5.0,
+        -28.67
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.94,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.837
+       ]
+      },
+      {
+       "rotate_x": [
+        -1.099
+       ]
+      },
+      {
+       "translate": [
+        27.23,
+        5.0,
+        -28.67
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.94,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -2.954
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.453
+       ]
+      },
+      {
+       "translate": [
+        27.23,
+        5.0,
+        -28.67
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.94,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -2.341
+       ]
+      },
+      {
+       "rotate_x": [
+        0.458
+       ]
+      },
+      {
+       "translate": [
+        27.23,
+        5.0,
+        -28.67
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.94,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -0.356
+       ]
+      },
+      {
+       "rotate_x": [
+        1.1
+       ]
+      },
+      {
+       "translate": [
+        27.23,
+        5.0,
+        -28.67
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.94,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        1.837
+       ]
+      },
+      {
+       "rotate_x": [
+        1.099
+       ]
+      },
+      {
+       "translate": [
+        27.23,
+        5.0,
+        -28.67
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.94,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        2.954
+       ]
+      },
+      {
+       "rotate_x": [
+        0.453
+       ]
+      },
+      {
+       "translate": [
+        27.23,
+        5.0,
+        -28.67
+       ]
+      }
+     ]
+    },
+    {
+     "time": 4.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.94,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        2.341
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.458
+       ]
+      },
+      {
+       "translate": [
+        27.23,
+        5.0,
+        -28.67
+       ]
+      }
+     ]
+    }
+   ],
+   "material": {
+    "texture": "../mojang_textures/house/atlas.png",
+    "Ks": [
+     0,
+     0,
+     0
+    ],
+    "exponent": 1.0
+   }
+  },
+  {
+   "filename": "bamboo.json",
+   "transform_keyframes": [
+    {
+     "time": 0.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.063,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        1.949
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.296
+       ]
+      },
+      {
+       "translate": [
+        26.48,
+        5.0,
+        -30.94
+       ]
+      }
+     ]
+    },
+    {
+     "time": 0.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.063,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        0.453
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.839
+       ]
+      },
+      {
+       "translate": [
+        26.48,
+        5.0,
+        -30.94
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.063,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.308
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.891
+       ]
+      },
+      {
+       "translate": [
+        26.48,
+        5.0,
+        -30.94
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.063,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -2.303
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.421
+       ]
+      },
+      {
+       "translate": [
+        26.48,
+        5.0,
+        -30.94
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.063,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.949
+       ]
+      },
+      {
+       "rotate_x": [
+        0.296
+       ]
+      },
+      {
+       "translate": [
+        26.48,
+        5.0,
+        -30.94
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.063,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -0.453
+       ]
+      },
+      {
+       "rotate_x": [
+        0.839
+       ]
+      },
+      {
+       "translate": [
+        26.48,
+        5.0,
+        -30.94
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.063,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        1.308
+       ]
+      },
+      {
+       "rotate_x": [
+        0.891
+       ]
+      },
+      {
+       "translate": [
+        26.48,
+        5.0,
+        -30.94
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.063,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        2.303
+       ]
+      },
+      {
+       "rotate_x": [
+        0.421
+       ]
+      },
+      {
+       "translate": [
+        26.48,
+        5.0,
+        -30.94
+       ]
+      }
+     ]
+    },
+    {
+     "time": 4.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.063,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        1.949
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.296
+       ]
+      },
+      {
+       "translate": [
+        26.48,
+        5.0,
+        -30.94
+       ]
+      }
+     ]
+    }
+   ],
+   "material": {
+    "texture": "../mojang_textures/house/atlas.png",
+    "Ks": [
+     0,
+     0,
+     0
+    ],
+    "exponent": 1.0
+   }
+  },
+  {
+   "filename": "bamboo.json",
+   "transform_keyframes": [
+    {
+     "time": 0.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.047,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        2.3
+       ]
+      },
+      {
+       "rotate_x": [
+        0.387
+       ]
+      },
+      {
+       "translate": [
+        23.38,
+        5.0,
+        -29.21
+       ]
+      }
+     ]
+    },
+    {
+     "time": 0.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.047,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        1.885
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.326
+       ]
+      },
+      {
+       "translate": [
+        23.38,
+        5.0,
+        -29.21
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.047,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        0.365
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.847
+       ]
+      },
+      {
+       "translate": [
+        23.38,
+        5.0,
+        -29.21
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.047,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.368
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.873
+       ]
+      },
+      {
+       "translate": [
+        23.38,
+        5.0,
+        -29.21
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.047,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        -2.3
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.387
+       ]
+      },
+      {
+       "translate": [
+        23.38,
+        5.0,
+        -29.21
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.047,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.885
+       ]
+      },
+      {
+       "rotate_x": [
+        0.326
+       ]
+      },
+      {
+       "translate": [
+        23.38,
+        5.0,
+        -29.21
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.047,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        -0.365
+       ]
+      },
+      {
+       "rotate_x": [
+        0.847
+       ]
+      },
+      {
+       "translate": [
+        23.38,
+        5.0,
+        -29.21
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.047,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        1.368
+       ]
+      },
+      {
+       "rotate_x": [
+        0.873
+       ]
+      },
+      {
+       "translate": [
+        23.38,
+        5.0,
+        -29.21
+       ]
+      }
+     ]
+    },
+    {
+     "time": 4.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.047,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        2.3
+       ]
+      },
+      {
+       "rotate_x": [
+        0.387
+       ]
+      },
+      {
+       "translate": [
+        23.38,
+        5.0,
+        -29.21
+       ]
+      }
+     ]
+    }
+   ],
+   "material": {
+    "texture": "../mojang_textures/house/atlas.png",
+    "Ks": [
+     0,
+     0,
+     0
+    ],
+    "exponent": 1.0
+   }
+  },
+  {
+   "filename": "bamboo.json",
+   "transform_keyframes": [
+    {
+     "time": 0.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.973,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        0.137
+       ]
+      },
+      {
+       "rotate_x": [
+        -1.158
+       ]
+      },
+      {
+       "translate": [
+        30.63,
+        5.0,
+        -32.2
+       ]
+      }
+     ]
+    },
+    {
+     "time": 0.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.973,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        -2.055
+       ]
+      },
+      {
+       "rotate_x": [
+        -1.086
+       ]
+      },
+      {
+       "translate": [
+        30.63,
+        5.0,
+        -32.2
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.973,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        -3.043
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.378
+       ]
+      },
+      {
+       "translate": [
+        30.63,
+        5.0,
+        -32.2
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.973,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        -2.248
+       ]
+      },
+      {
+       "rotate_x": [
+        0.551
+       ]
+      },
+      {
+       "translate": [
+        30.63,
+        5.0,
+        -32.2
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.973,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        -0.137
+       ]
+      },
+      {
+       "rotate_x": [
+        1.158
+       ]
+      },
+      {
+       "translate": [
+        30.63,
+        5.0,
+        -32.2
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.973,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        2.055
+       ]
+      },
+      {
+       "rotate_x": [
+        1.086
+       ]
+      },
+      {
+       "translate": [
+        30.63,
+        5.0,
+        -32.2
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.973,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        3.043
+       ]
+      },
+      {
+       "rotate_x": [
+        0.378
+       ]
+      },
+      {
+       "translate": [
+        30.63,
+        5.0,
+        -32.2
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.973,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        2.248
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.551
+       ]
+      },
+      {
+       "translate": [
+        30.63,
+        5.0,
+        -32.2
+       ]
+      }
+     ]
+    },
+    {
+     "time": 4.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.973,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        0.137
+       ]
+      },
+      {
+       "rotate_x": [
+        -1.158
+       ]
+      },
+      {
+       "translate": [
+        30.63,
+        5.0,
+        -32.2
+       ]
+      }
+     ]
+    }
+   ],
+   "material": {
+    "texture": "../mojang_textures/house/atlas.png",
+    "Ks": [
+     0,
+     0,
+     0
+    ],
+    "exponent": 1.0
+   }
+  },
+  {
+   "filename": "bamboo.json",
+   "transform_keyframes": [
+    {
+     "time": 0.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.048,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        0.89
+       ]
+      },
+      {
+       "rotate_x": [
+        1.396
+       ]
+      },
+      {
+       "translate": [
+        18.87,
+        5.0,
+        -32.49
+       ]
+      }
+     ]
+    },
+    {
+     "time": 0.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.048,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        3.015
+       ]
+      },
+      {
+       "rotate_x": [
+        1.0
+       ]
+      },
+      {
+       "translate": [
+        18.87,
+        5.0,
+        -32.49
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.048,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        3.374
+       ]
+      },
+      {
+       "rotate_x": [
+        0.018
+       ]
+      },
+      {
+       "translate": [
+        18.87,
+        5.0,
+        -32.49
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.048,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        1.756
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.974
+       ]
+      },
+      {
+       "translate": [
+        18.87,
+        5.0,
+        -32.49
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.048,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -0.89
+       ]
+      },
+      {
+       "rotate_x": [
+        -1.396
+       ]
+      },
+      {
+       "translate": [
+        18.87,
+        5.0,
+        -32.49
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.048,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -3.015
+       ]
+      },
+      {
+       "rotate_x": [
+        -1.0
+       ]
+      },
+      {
+       "translate": [
+        18.87,
+        5.0,
+        -32.49
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.048,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -3.374
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.018
+       ]
+      },
+      {
+       "translate": [
+        18.87,
+        5.0,
+        -32.49
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.048,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.756
+       ]
+      },
+      {
+       "rotate_x": [
+        0.974
+       ]
+      },
+      {
+       "translate": [
+        18.87,
+        5.0,
+        -32.49
+       ]
+      }
+     ]
+    },
+    {
+     "time": 4.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.048,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        0.89
+       ]
+      },
+      {
+       "rotate_x": [
+        1.396
+       ]
+      },
+      {
+       "translate": [
+        18.87,
+        5.0,
+        -32.49
+       ]
+      }
+     ]
+    }
+   ],
+   "material": {
+    "texture": "../mojang_textures/house/atlas.png",
+    "Ks": [
+     0,
+     0,
+     0
+    ],
+    "exponent": 1.0
+   }
+  },
+  {
+   "filename": "bamboo.json",
+   "transform_keyframes": [
+    {
+     "time": 0.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.954,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -0.971
+       ]
+      },
+      {
+       "rotate_x": [
+        -1.301
+       ]
+      },
+      {
+       "translate": [
+        28.62,
+        5.0,
+        -27.26
+       ]
+      }
+     ]
+    },
+    {
+     "time": 0.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.954,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -2.883
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.89
+       ]
+      },
+      {
+       "translate": [
+        28.62,
+        5.0,
+        -27.26
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.954,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -3.106
+       ]
+      },
+      {
+       "rotate_x": [
+        0.042
+       ]
+      },
+      {
+       "translate": [
+        28.62,
+        5.0,
+        -27.26
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.954,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.51
+       ]
+      },
+      {
+       "rotate_x": [
+        0.949
+       ]
+      },
+      {
+       "translate": [
+        28.62,
+        5.0,
+        -27.26
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.954,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        0.971
+       ]
+      },
+      {
+       "rotate_x": [
+        1.301
+       ]
+      },
+      {
+       "translate": [
+        28.62,
+        5.0,
+        -27.26
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.954,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        2.883
+       ]
+      },
+      {
+       "rotate_x": [
+        0.89
+       ]
+      },
+      {
+       "translate": [
+        28.62,
+        5.0,
+        -27.26
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.954,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        3.106
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.042
+       ]
+      },
+      {
+       "translate": [
+        28.62,
+        5.0,
+        -27.26
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.954,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        1.51
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.949
+       ]
+      },
+      {
+       "translate": [
+        28.62,
+        5.0,
+        -27.26
+       ]
+      }
+     ]
+    },
+    {
+     "time": 4.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.954,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -0.971
+       ]
+      },
+      {
+       "rotate_x": [
+        -1.301
+       ]
+      },
+      {
+       "translate": [
+        28.62,
+        5.0,
+        -27.26
+       ]
+      }
+     ]
+    }
+   ],
+   "material": {
+    "texture": "../mojang_textures/house/atlas.png",
+    "Ks": [
+     0,
+     0,
+     0
+    ],
+    "exponent": 1.0
+   }
+  },
+  {
+   "filename": "bamboo.json",
+   "transform_keyframes": [
+    {
+     "time": 0.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.974,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        1.677
+       ]
+      },
+      {
+       "rotate_x": [
+        1.012
+       ]
+      },
+      {
+       "translate": [
+        20.48,
+        5.0,
+        -26.49
+       ]
+      }
+     ]
+    },
+    {
+     "time": 0.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.974,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        2.713
+       ]
+      },
+      {
+       "rotate_x": [
+        0.422
+       ]
+      },
+      {
+       "translate": [
+        20.48,
+        5.0,
+        -26.49
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.974,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        2.16
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.415
+       ]
+      },
+      {
+       "translate": [
+        20.48,
+        5.0,
+        -26.49
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.974,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        0.342
+       ]
+      },
+      {
+       "rotate_x": [
+        -1.009
+       ]
+      },
+      {
+       "translate": [
+        20.48,
+        5.0,
+        -26.49
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.974,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.677
+       ]
+      },
+      {
+       "rotate_x": [
+        -1.012
+       ]
+      },
+      {
+       "translate": [
+        20.48,
+        5.0,
+        -26.49
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.974,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        -2.713
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.422
+       ]
+      },
+      {
+       "translate": [
+        20.48,
+        5.0,
+        -26.49
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.974,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        -2.16
+       ]
+      },
+      {
+       "rotate_x": [
+        0.415
+       ]
+      },
+      {
+       "translate": [
+        20.48,
+        5.0,
+        -26.49
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.974,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        -0.342
+       ]
+      },
+      {
+       "rotate_x": [
+        1.009
+       ]
+      },
+      {
+       "translate": [
+        20.48,
+        5.0,
+        -26.49
+       ]
+      }
+     ]
+    },
+    {
+     "time": 4.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.974,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        1.677
+       ]
+      },
+      {
+       "rotate_x": [
+        1.012
+       ]
+      },
+      {
+       "translate": [
+        20.48,
+        5.0,
+        -26.49
+       ]
+      }
+     ]
+    }
+   ],
+   "material": {
+    "texture": "../mojang_textures/house/atlas.png",
+    "Ks": [
+     0,
+     0,
+     0
+    ],
+    "exponent": 1.0
+   }
+  },
+  {
+   "filename": "bamboo.json",
+   "transform_keyframes": [
+    {
+     "time": 0.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.863,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.952
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.671
+       ]
+      },
+      {
+       "translate": [
+        33.35,
+        5.0,
+        -26.89
+       ]
+      }
+     ]
+    },
+    {
+     "time": 0.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.863,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -2.228
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.033
+       ]
+      },
+      {
+       "translate": [
+        33.35,
+        5.0,
+        -26.89
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.863,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.199
+       ]
+      },
+      {
+       "rotate_x": [
+        0.624
+       ]
+      },
+      {
+       "translate": [
+        33.35,
+        5.0,
+        -26.89
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.863,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        0.533
+       ]
+      },
+      {
+       "rotate_x": [
+        0.916
+       ]
+      },
+      {
+       "translate": [
+        33.35,
+        5.0,
+        -26.89
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.863,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        1.952
+       ]
+      },
+      {
+       "rotate_x": [
+        0.671
+       ]
+      },
+      {
+       "translate": [
+        33.35,
+        5.0,
+        -26.89
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.863,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        2.228
+       ]
+      },
+      {
+       "rotate_x": [
+        0.033
+       ]
+      },
+      {
+       "translate": [
+        33.35,
+        5.0,
+        -26.89
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.863,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        1.199
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.624
+       ]
+      },
+      {
+       "translate": [
+        33.35,
+        5.0,
+        -26.89
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.863,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -0.533
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.916
+       ]
+      },
+      {
+       "translate": [
+        33.35,
+        5.0,
+        -26.89
+       ]
+      }
+     ]
+    },
+    {
+     "time": 4.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.863,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.952
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.671
+       ]
+      },
+      {
+       "translate": [
+        33.35,
+        5.0,
+        -26.89
+       ]
+      }
+     ]
+    }
+   ],
+   "material": {
+    "texture": "../mojang_textures/house/atlas.png",
+    "Ks": [
+     0,
+     0,
+     0
+    ],
+    "exponent": 1.0
+   }
+  },
+  {
+   "filename": "bamboo.json",
+   "transform_keyframes": [
+    {
+     "time": 0.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.95,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -0.198
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.839
+       ]
+      },
+      {
+       "translate": [
+        31.34,
+        5.0,
+        -28.05
+       ]
+      }
+     ]
+    },
+    {
+     "time": 0.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.95,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.641
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.7
+       ]
+      },
+      {
+       "translate": [
+        31.34,
+        5.0,
+        -28.05
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.95,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -2.122
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.151
+       ]
+      },
+      {
+       "translate": [
+        31.34,
+        5.0,
+        -28.05
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.95,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.361
+       ]
+      },
+      {
+       "rotate_x": [
+        0.487
+       ]
+      },
+      {
+       "translate": [
+        31.34,
+        5.0,
+        -28.05
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.95,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        0.198
+       ]
+      },
+      {
+       "rotate_x": [
+        0.839
+       ]
+      },
+      {
+       "translate": [
+        31.34,
+        5.0,
+        -28.05
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.95,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        1.641
+       ]
+      },
+      {
+       "rotate_x": [
+        0.7
+       ]
+      },
+      {
+       "translate": [
+        31.34,
+        5.0,
+        -28.05
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.95,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        2.122
+       ]
+      },
+      {
+       "rotate_x": [
+        0.151
+       ]
+      },
+      {
+       "translate": [
+        31.34,
+        5.0,
+        -28.05
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.95,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        1.361
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.487
+       ]
+      },
+      {
+       "translate": [
+        31.34,
+        5.0,
+        -28.05
+       ]
+      }
+     ]
+    },
+    {
+     "time": 4.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.95,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -0.198
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.839
+       ]
+      },
+      {
+       "translate": [
+        31.34,
+        5.0,
+        -28.05
+       ]
+      }
+     ]
+    }
+   ],
+   "material": {
+    "texture": "../mojang_textures/house/atlas.png",
+    "Ks": [
+     0,
+     0,
+     0
+    ],
+    "exponent": 1.0
+   }
+  },
+  {
+   "filename": "bamboo.json",
+   "transform_keyframes": [
+    {
+     "time": 0.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.003,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        2.127
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.427
+       ]
+      },
+      {
+       "translate": [
+        23.1,
+        5.0,
+        -26.72
+       ]
+      }
+     ]
+    },
+    {
+     "time": 0.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.003,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        0.303
+       ]
+      },
+      {
+       "rotate_x": [
+        -1.01
+       ]
+      },
+      {
+       "translate": [
+        23.1,
+        5.0,
+        -26.72
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.003,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.698
+       ]
+      },
+      {
+       "rotate_x": [
+        -1.002
+       ]
+      },
+      {
+       "translate": [
+        23.1,
+        5.0,
+        -26.72
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.003,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        -2.705
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.406
+       ]
+      },
+      {
+       "translate": [
+        23.1,
+        5.0,
+        -26.72
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.003,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        -2.127
+       ]
+      },
+      {
+       "rotate_x": [
+        0.427
+       ]
+      },
+      {
+       "translate": [
+        23.1,
+        5.0,
+        -26.72
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.003,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        -0.303
+       ]
+      },
+      {
+       "rotate_x": [
+        1.01
+       ]
+      },
+      {
+       "translate": [
+        23.1,
+        5.0,
+        -26.72
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.003,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        1.698
+       ]
+      },
+      {
+       "rotate_x": [
+        1.002
+       ]
+      },
+      {
+       "translate": [
+        23.1,
+        5.0,
+        -26.72
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.003,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        2.705
+       ]
+      },
+      {
+       "rotate_x": [
+        0.406
+       ]
+      },
+      {
+       "translate": [
+        23.1,
+        5.0,
+        -26.72
+       ]
+      }
+     ]
+    },
+    {
+     "time": 4.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.003,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        2.127
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.427
+       ]
+      },
+      {
+       "translate": [
+        23.1,
+        5.0,
+        -26.72
+       ]
+      }
+     ]
+    }
+   ],
+   "material": {
+    "texture": "../mojang_textures/house/atlas.png",
+    "Ks": [
+     0,
+     0,
+     0
+    ],
+    "exponent": 1.0
+   }
+  },
+  {
+   "filename": "bamboo.json",
+   "transform_keyframes": [
+    {
+     "time": 0.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.01,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -0.567
+       ]
+      },
+      {
+       "rotate_x": [
+        0.762
+       ]
+      },
+      {
+       "translate": [
+        17.23,
+        5.0,
+        -30.03
+       ]
+      }
+     ]
+    },
+    {
+     "time": 0.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.01,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        1.109
+       ]
+      },
+      {
+       "rotate_x": [
+        0.855
+       ]
+      },
+      {
+       "translate": [
+        17.23,
+        5.0,
+        -30.03
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.01,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        2.135
+       ]
+      },
+      {
+       "rotate_x": [
+        0.447
+       ]
+      },
+      {
+       "translate": [
+        17.23,
+        5.0,
+        -30.03
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.01,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        1.911
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.223
+       ]
+      },
+      {
+       "translate": [
+        17.23,
+        5.0,
+        -30.03
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.01,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        0.567
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.762
+       ]
+      },
+      {
+       "translate": [
+        17.23,
+        5.0,
+        -30.03
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.01,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.109
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.855
+       ]
+      },
+      {
+       "translate": [
+        17.23,
+        5.0,
+        -30.03
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.01,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -2.135
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.447
+       ]
+      },
+      {
+       "translate": [
+        17.23,
+        5.0,
+        -30.03
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.01,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.911
+       ]
+      },
+      {
+       "rotate_x": [
+        0.223
+       ]
+      },
+      {
+       "translate": [
+        17.23,
+        5.0,
+        -30.03
+       ]
+      }
+     ]
+    },
+    {
+     "time": 4.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.01,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -0.567
+       ]
+      },
+      {
+       "rotate_x": [
+        0.762
+       ]
+      },
+      {
+       "translate": [
+        17.23,
+        5.0,
+        -30.03
+       ]
+      }
+     ]
+    }
+   ],
+   "material": {
+    "texture": "../mojang_textures/house/atlas.png",
+    "Ks": [
+     0,
+     0,
+     0
+    ],
+    "exponent": 1.0
+   }
+  },
+  {
+   "filename": "bamboo.json",
+   "transform_keyframes": [
+    {
+     "time": 0.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.934,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        -0.31
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.921
+       ]
+      },
+      {
+       "translate": [
+        30.25,
+        5.0,
+        -30.49
+       ]
+      }
+     ]
+    },
+    {
+     "time": 0.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.934,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.847
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.741
+       ]
+      },
+      {
+       "translate": [
+        30.25,
+        5.0,
+        -30.49
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.934,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        -2.302
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.127
+       ]
+      },
+      {
+       "translate": [
+        30.25,
+        5.0,
+        -30.49
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.934,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.409
+       ]
+      },
+      {
+       "rotate_x": [
+        0.561
+       ]
+      },
+      {
+       "translate": [
+        30.25,
+        5.0,
+        -30.49
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.934,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        0.31
+       ]
+      },
+      {
+       "rotate_x": [
+        0.921
+       ]
+      },
+      {
+       "translate": [
+        30.25,
+        5.0,
+        -30.49
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.934,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        1.847
+       ]
+      },
+      {
+       "rotate_x": [
+        0.741
+       ]
+      },
+      {
+       "translate": [
+        30.25,
+        5.0,
+        -30.49
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.934,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        2.302
+       ]
+      },
+      {
+       "rotate_x": [
+        0.127
+       ]
+      },
+      {
+       "translate": [
+        30.25,
+        5.0,
+        -30.49
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.934,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        1.409
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.561
+       ]
+      },
+      {
+       "translate": [
+        30.25,
+        5.0,
+        -30.49
+       ]
+      }
+     ]
+    },
+    {
+     "time": 4.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.934,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        -0.31
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.921
+       ]
+      },
+      {
+       "translate": [
+        30.25,
+        5.0,
+        -30.49
+       ]
+      }
+     ]
+    }
+   ],
+   "material": {
+    "texture": "../mojang_textures/house/atlas.png",
+    "Ks": [
+     0,
+     0,
+     0
+    ],
+    "exponent": 1.0
+   }
+  },
+  {
+   "filename": "bamboo.json",
+   "transform_keyframes": [
+    {
+     "time": 0.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.993,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.338
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.88
+       ]
+      },
+      {
+       "translate": [
+        32.71,
+        5.0,
+        -29.84
+       ]
+      }
+     ]
+    },
+    {
+     "time": 0.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.993,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -2.299
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.403
+       ]
+      },
+      {
+       "translate": [
+        32.71,
+        5.0,
+        -29.84
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.993,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.913
+       ]
+      },
+      {
+       "rotate_x": [
+        0.311
+       ]
+      },
+      {
+       "translate": [
+        32.71,
+        5.0,
+        -29.84
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.993,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -0.406
+       ]
+      },
+      {
+       "rotate_x": [
+        0.843
+       ]
+      },
+      {
+       "translate": [
+        32.71,
+        5.0,
+        -29.84
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.993,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        1.338
+       ]
+      },
+      {
+       "rotate_x": [
+        0.88
+       ]
+      },
+      {
+       "translate": [
+        32.71,
+        5.0,
+        -29.84
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.993,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        2.299
+       ]
+      },
+      {
+       "rotate_x": [
+        0.403
+       ]
+      },
+      {
+       "translate": [
+        32.71,
+        5.0,
+        -29.84
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.993,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        1.913
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.311
+       ]
+      },
+      {
+       "translate": [
+        32.71,
+        5.0,
+        -29.84
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.993,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        0.406
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.843
+       ]
+      },
+      {
+       "translate": [
+        32.71,
+        5.0,
+        -29.84
+       ]
+      }
+     ]
+    },
+    {
+     "time": 4.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.993,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.338
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.88
+       ]
+      },
+      {
+       "translate": [
+        32.71,
+        5.0,
+        -29.84
+       ]
+      }
+     ]
+    }
+   ],
+   "material": {
+    "texture": "../mojang_textures/house/atlas.png",
+    "Ks": [
+     0,
+     0,
+     0
+    ],
+    "exponent": 1.0
+   }
+  },
+  {
+   "filename": "bamboo.json",
+   "transform_keyframes": [
+    {
+     "time": 0.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.88,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        2.019
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.128
+       ]
+      },
+      {
+       "translate": [
+        28.29,
+        5.0,
+        -31.31
+       ]
+      }
+     ]
+    },
+    {
+     "time": 0.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.88,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        0.797
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.708
+       ]
+      },
+      {
+       "translate": [
+        28.29,
+        5.0,
+        -31.31
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.88,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -0.892
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.874
+       ]
+      },
+      {
+       "translate": [
+        28.29,
+        5.0,
+        -31.31
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.88,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -2.058
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.527
+       ]
+      },
+      {
+       "translate": [
+        28.29,
+        5.0,
+        -31.31
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.88,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -2.019
+       ]
+      },
+      {
+       "rotate_x": [
+        0.128
+       ]
+      },
+      {
+       "translate": [
+        28.29,
+        5.0,
+        -31.31
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.88,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -0.797
+       ]
+      },
+      {
+       "rotate_x": [
+        0.708
+       ]
+      },
+      {
+       "translate": [
+        28.29,
+        5.0,
+        -31.31
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.88,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        0.892
+       ]
+      },
+      {
+       "rotate_x": [
+        0.874
+       ]
+      },
+      {
+       "translate": [
+        28.29,
+        5.0,
+        -31.31
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.88,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        2.058
+       ]
+      },
+      {
+       "rotate_x": [
+        0.527
+       ]
+      },
+      {
+       "translate": [
+        28.29,
+        5.0,
+        -31.31
+       ]
+      }
+     ]
+    },
+    {
+     "time": 4.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.88,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        2.019
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.128
+       ]
+      },
+      {
+       "translate": [
+        28.29,
+        5.0,
+        -31.31
+       ]
+      }
+     ]
+    }
+   ],
+   "material": {
+    "texture": "../mojang_textures/house/atlas.png",
+    "Ks": [
+     0,
+     0,
+     0
+    ],
+    "exponent": 1.0
+   }
+  },
+  {
+   "filename": "bamboo.json",
+   "transform_keyframes": [
+    {
+     "time": 0.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.046,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        1.895
+       ]
+      },
+      {
+       "rotate_x": [
+        0.567
+       ]
+      },
+      {
+       "translate": [
+        21.88,
+        5.0,
+        -32.12
+       ]
+      }
+     ]
+    },
+    {
+     "time": 0.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.046,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        2.008
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.045
+       ]
+      },
+      {
+       "translate": [
+        21.88,
+        5.0,
+        -32.12
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.046,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        0.944
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.63
+       ]
+      },
+      {
+       "translate": [
+        21.88,
+        5.0,
+        -32.12
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.046,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        -0.673
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.846
+       ]
+      },
+      {
+       "translate": [
+        21.88,
+        5.0,
+        -32.12
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.046,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.895
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.567
+       ]
+      },
+      {
+       "translate": [
+        21.88,
+        5.0,
+        -32.12
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.046,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        -2.008
+       ]
+      },
+      {
+       "rotate_x": [
+        0.045
+       ]
+      },
+      {
+       "translate": [
+        21.88,
+        5.0,
+        -32.12
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.046,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        -0.944
+       ]
+      },
+      {
+       "rotate_x": [
+        0.63
+       ]
+      },
+      {
+       "translate": [
+        21.88,
+        5.0,
+        -32.12
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.046,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        0.673
+       ]
+      },
+      {
+       "rotate_x": [
+        0.846
+       ]
+      },
+      {
+       "translate": [
+        21.88,
+        5.0,
+        -32.12
+       ]
+      }
+     ]
+    },
+    {
+     "time": 4.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.046,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        90
+       ]
+      },
+      {
+       "rotate_z": [
+        1.895
+       ]
+      },
+      {
+       "rotate_x": [
+        0.567
+       ]
+      },
+      {
+       "translate": [
+        21.88,
+        5.0,
+        -32.12
+       ]
+      }
+     ]
+    }
+   ],
+   "material": {
+    "texture": "../mojang_textures/house/atlas.png",
+    "Ks": [
+     0,
+     0,
+     0
+    ],
+    "exponent": 1.0
+   }
+  },
+  {
+   "filename": "bamboo.json",
+   "transform_keyframes": [
+    {
+     "time": 0.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.807,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -2.955
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.482
+       ]
+      },
+      {
+       "translate": [
+        37.19,
+        5.0,
+        -29.6
+       ]
+      }
+     ]
+    },
+    {
+     "time": 0.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.807,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -2.394
+       ]
+      },
+      {
+       "rotate_x": [
+        0.432
+       ]
+      },
+      {
+       "translate": [
+        37.19,
+        5.0,
+        -29.6
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.807,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -0.431
+       ]
+      },
+      {
+       "rotate_x": [
+        1.093
+       ]
+      },
+      {
+       "translate": [
+        37.19,
+        5.0,
+        -29.6
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.807,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        1.785
+       ]
+      },
+      {
+       "rotate_x": [
+        1.114
+       ]
+      },
+      {
+       "translate": [
+        37.19,
+        5.0,
+        -29.6
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.807,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        2.955
+       ]
+      },
+      {
+       "rotate_x": [
+        0.482
+       ]
+      },
+      {
+       "translate": [
+        37.19,
+        5.0,
+        -29.6
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.807,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        2.394
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.432
+       ]
+      },
+      {
+       "translate": [
+        37.19,
+        5.0,
+        -29.6
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.807,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        0.431
+       ]
+      },
+      {
+       "rotate_x": [
+        -1.093
+       ]
+      },
+      {
+       "translate": [
+        37.19,
+        5.0,
+        -29.6
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.807,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.785
+       ]
+      },
+      {
+       "rotate_x": [
+        -1.114
+       ]
+      },
+      {
+       "translate": [
+        37.19,
+        5.0,
+        -29.6
+       ]
+      }
+     ]
+    },
+    {
+     "time": 4.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.807,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        270
+       ]
+      },
+      {
+       "rotate_z": [
+        -2.955
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.482
+       ]
+      },
+      {
+       "translate": [
+        37.19,
+        5.0,
+        -29.6
+       ]
+      }
+     ]
+    }
+   ],
+   "material": {
+    "texture": "../mojang_textures/house/atlas.png",
+    "Ks": [
+     0,
+     0,
+     0
+    ],
+    "exponent": 1.0
+   }
+  },
+  {
+   "filename": "bamboo.json",
+   "transform_keyframes": [
+    {
+     "time": 0.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.906,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.834
+       ]
+      },
+      {
+       "rotate_x": [
+        0.873
+       ]
+      },
+      {
+       "translate": [
+        37.81,
+        5.0,
+        -25.44
+       ]
+      }
+     ]
+    },
+    {
+     "time": 0.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.906,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        0.665
+       ]
+      },
+      {
+       "rotate_x": [
+        1.327
+       ]
+      },
+      {
+       "translate": [
+        37.81,
+        5.0,
+        -25.44
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.906,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        2.774
+       ]
+      },
+      {
+       "rotate_x": [
+        1.004
+       ]
+      },
+      {
+       "translate": [
+        37.81,
+        5.0,
+        -25.44
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.906,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        3.259
+       ]
+      },
+      {
+       "rotate_x": [
+        0.092
+       ]
+      },
+      {
+       "translate": [
+        37.81,
+        5.0,
+        -25.44
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.906,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        1.834
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.873
+       ]
+      },
+      {
+       "translate": [
+        37.81,
+        5.0,
+        -25.44
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.906,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        -0.665
+       ]
+      },
+      {
+       "rotate_x": [
+        -1.327
+       ]
+      },
+      {
+       "translate": [
+        37.81,
+        5.0,
+        -25.44
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.906,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        -2.774
+       ]
+      },
+      {
+       "rotate_x": [
+        -1.004
+       ]
+      },
+      {
+       "translate": [
+        37.81,
+        5.0,
+        -25.44
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.906,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        -3.259
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.092
+       ]
+      },
+      {
+       "translate": [
+        37.81,
+        5.0,
+        -25.44
+       ]
+      }
+     ]
+    },
+    {
+     "time": 4.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.906,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        0
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.834
+       ]
+      },
+      {
+       "rotate_x": [
+        0.873
+       ]
+      },
+      {
+       "translate": [
+        37.81,
+        5.0,
+        -25.44
+       ]
+      }
+     ]
+    }
+   ],
+   "material": {
+    "texture": "../mojang_textures/house/atlas.png",
+    "Ks": [
+     0,
+     0,
+     0
+    ],
+    "exponent": 1.0
+   }
+  },
+  {
+   "filename": "bamboo.json",
+   "transform_keyframes": [
+    {
+     "time": 0.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.029,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -3.031
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.455
+       ]
+      },
+      {
+       "translate": [
+        37.85,
+        5.0,
+        -32.67
+       ]
+      }
+     ]
+    },
+    {
+     "time": 0.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.029,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -2.382
+       ]
+      },
+      {
+       "rotate_x": [
+        0.479
+       ]
+      },
+      {
+       "translate": [
+        37.85,
+        5.0,
+        -32.67
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.029,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -0.338
+       ]
+      },
+      {
+       "rotate_x": [
+        1.132
+       ]
+      },
+      {
+       "translate": [
+        37.85,
+        5.0,
+        -32.67
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.029,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        1.904
+       ]
+      },
+      {
+       "rotate_x": [
+        1.122
+       ]
+      },
+      {
+       "translate": [
+        37.85,
+        5.0,
+        -32.67
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.029,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        3.031
+       ]
+      },
+      {
+       "rotate_x": [
+        0.455
+       ]
+      },
+      {
+       "translate": [
+        37.85,
+        5.0,
+        -32.67
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.029,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        2.382
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.479
+       ]
+      },
+      {
+       "translate": [
+        37.85,
+        5.0,
+        -32.67
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.029,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        0.338
+       ]
+      },
+      {
+       "rotate_x": [
+        -1.132
+       ]
+      },
+      {
+       "translate": [
+        37.85,
+        5.0,
+        -32.67
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.029,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.904
+       ]
+      },
+      {
+       "rotate_x": [
+        -1.122
+       ]
+      },
+      {
+       "translate": [
+        37.85,
+        5.0,
+        -32.67
+       ]
+      }
+     ]
+    },
+    {
+     "time": 4.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        1.029,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -3.031
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.455
+       ]
+      },
+      {
+       "translate": [
+        37.85,
+        5.0,
+        -32.67
+       ]
+      }
+     ]
+    }
+   ],
+   "material": {
+    "texture": "../mojang_textures/house/atlas.png",
+    "Ks": [
+     0,
+     0,
+     0
+    ],
+    "exponent": 1.0
+   }
+  },
+  {
+   "filename": "bamboo.json",
+   "transform_keyframes": [
+    {
+     "time": 0.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.753,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        1.307
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.515
+       ]
+      },
+      {
+       "translate": [
+        25.69,
+        5.0,
+        -25.69
+       ]
+      }
+     ]
+    },
+    {
+     "time": 0.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.753,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -0.277
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.849
+       ]
+      },
+      {
+       "translate": [
+        25.69,
+        5.0,
+        -25.69
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.753,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.699
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.686
+       ]
+      },
+      {
+       "translate": [
+        25.69,
+        5.0,
+        -25.69
+       ]
+      }
+     ]
+    },
+    {
+     "time": 1.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.753,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -2.126
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.121
+       ]
+      },
+      {
+       "translate": [
+        25.69,
+        5.0,
+        -25.69
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.753,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        -1.307
+       ]
+      },
+      {
+       "rotate_x": [
+        0.515
+       ]
+      },
+      {
+       "translate": [
+        25.69,
+        5.0,
+        -25.69
+       ]
+      }
+     ]
+    },
+    {
+     "time": 2.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.753,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        0.277
+       ]
+      },
+      {
+       "rotate_x": [
+        0.849
+       ]
+      },
+      {
+       "translate": [
+        25.69,
+        5.0,
+        -25.69
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.753,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        1.699
+       ]
+      },
+      {
+       "rotate_x": [
+        0.686
+       ]
+      },
+      {
+       "translate": [
+        25.69,
+        5.0,
+        -25.69
+       ]
+      }
+     ]
+    },
+    {
+     "time": 3.5,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.753,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        2.126
+       ]
+      },
+      {
+       "rotate_x": [
+        0.121
+       ]
+      },
+      {
+       "translate": [
+        25.69,
+        5.0,
+        -25.69
+       ]
+      }
+     ]
+    },
+    {
+     "time": 4.0,
+     "transform": [
+      {
+       "scale": [
+        1,
+        0.753,
+        1
+       ]
+      },
+      {
+       "rotate_y": [
+        180
+       ]
+      },
+      {
+       "rotate_z": [
+        1.307
+       ]
+      },
+      {
+       "rotate_x": [
+        -0.515
+       ]
+      },
+      {
+       "translate": [
+        25.69,
+        5.0,
+        -25.69
+       ]
+      }
+     ]
+    }
+   ],
+   "material": {
+    "texture": "../mojang_textures/house/atlas.png",
+    "Ks": [
+     0,
+     0,
+     0
+    ],
+    "exponent": 1.0
+   }
+  },
+  {
+   "filename": "tree_wood.json",
+   "material": {
+    "texture": "../mojang_textures/house/atlas.png",
+    "Ks": [
+     0,
+     0,
+     0
+    ],
+    "exponent": 1.0
+   }
+  },
+  {
+   "filename": "tree_leaves.json",
+   "material": {
+    "texture": "../mojang_textures/house/atlas_tint2.png",
+    "Ks": [
+     0,
+     0,
+     0
+    ],
+    "exponent": 1.0
+   }
+  }
+ ],
+ "duration": 120.0
 }
