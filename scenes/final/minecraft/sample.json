@@ -1,0 +1,127 @@
+{
+  "duration": 4.0,
+  "camera": {
+    "resolution": [
+      640,
+      640
+    ],
+    "s": 0.45,
+    "z_near": 0.001,
+    "transform": [
+      {
+        "lookat": {
+          "position": [
+            5,
+            5.5,
+            9
+          ],
+          "target": [
+            -0.5,
+            2.0,
+            0
+          ],
+          "up": [
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    ]
+  },
+  "background": [
+    0.35,
+    0.5,
+    0.75
+  ],
+  "light": {
+    "light_dir": [
+      0.5,
+      0.75,
+      0.4
+    ],
+    "light_color": [
+      1,
+      1,
+      1
+    ]
+  },
+  "objects": [
+    {
+      "filename": "plants.json",
+      "material": {
+        "texture": "../mojang_textures/sample/atlas.png",
+        "Ks": [
+          0,
+          0,
+          0
+        ],
+        "exponent": 1.0
+      }
+    },
+    {
+      "filename": "plants_tint0.json",
+      "material": {
+        "texture": "../mojang_textures/sample/atlas_tint0.png",
+        "Ks": [
+          0,
+          0,
+          0
+        ],
+        "exponent": 1.0
+      }
+    },
+    {
+      "filename": "solid.json",
+      "material": {
+        "texture": "../mojang_textures/sample/atlas.png",
+        "Ks": [
+          0,
+          0,
+          0
+        ],
+        "exponent": 1.0
+      }
+    },
+    {
+      "filename": "solid_tint0.json",
+      "material": {
+        "texture": "../mojang_textures/sample/atlas_tint0.png",
+        "Ks": [
+          0,
+          0,
+          0
+        ],
+        "exponent": 1.0
+      }
+    },
+    {
+      "filename": "translucent.json",
+      "material": {
+        "texture": "../mojang_textures/sample/atlas.png",
+        "Ks": [
+          0,
+          0,
+          0
+        ],
+        "exponent": 1.0
+      }
+    },
+    {
+      "filename": "ground.json",
+      "material": {
+        "Kd": [
+          0.6,
+          0.6,
+          0.6
+        ],
+        "Ks": [
+          0,
+          0,
+          0
+        ],
+        "exponent": 1.0
+      }
+    }
+  ]
+}
