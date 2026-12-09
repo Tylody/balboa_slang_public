@@ -106,6 +106,10 @@ float visibility(Texture2DArray<float> map, ShadowView sv, float3 world_pos, uin
     float2 texel_ratio = shadow_view[0].texel_size / sv.texel_size;
     half_width = float2(max(half_width.x, min_size * texel_ratio.x), max(half_width.y, min_size * texel_ratio.y));
 
+    float spread_world = max(half_width.x * sv.texel_size.x, half_width.y * sv.texel_size.y);
+    float reference = min_size * max(shadow_view[0].texel_size.x, shadow_view[0].texel_size.y);
+    float bias_scale = spread_world/reference;
+
     int2 n;
     float area = 4 * half_width.x * half_width.y; // texels
 
@@ -132,7 +136,7 @@ float visibility(Texture2DArray<float> map, ShadowView sv, float3 world_pos, uin
             int k = i * n.y + j;
             float2 jitter = bool(use_jitter) ? float2(rand_pcg(pixel, k, 0), rand_pcg(pixel, k, 1)) : float2(0.5);
             float2 offset = -1 * half_width + (float2(i, j) + jitter) * cell;
-            float bias = (lerp(biasA, biasB, rand_pcg(pixel, k, 2)) * sv.texel_size.x / shadow_view[0].texel_size.x ) / sv.depth_range;
+            float bias = (lerp(biasA, biasB, rand_pcg(pixel, k, 2)) * bias_scale ) / sv.depth_range;
             lit += compare_texel(map, sv.map_size, center + offset, z, bias, layer);
         }
     }
