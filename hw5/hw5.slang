@@ -25,10 +25,11 @@ struct ShadowView {
     float depth_range;
     float2 texel_size;
 }
-
-uniform ShadowView shadow_view;
+static const int num_cascades = 3;
+uniform ShadowView shadow_view[num_cascades];
+uniform float shadow_far[num_cascades];
 uniform float4x4 light_MVP;
-Texture2D<float> shadow_map;
+Texture2DArray<float> shadow_map;
 uniform float biasA;
 uniform float biasB;
 uniform int use_jitter;
@@ -36,6 +37,8 @@ uniform float res_factor;
 uniform float min_size; 
 uniform int num_samples;
 uniform int min_samples;
+uniform float3 camera_forward;
+uniform int tint;
 
 [shader("vertex")]
 VertexOutput vertex_main(uint vid : SV_VertexID) {
@@ -69,13 +72,13 @@ float rand_pcg(uint2 pixel, uint sample_index, uint stream) {
     return float(h >> 8) / 16777216.0; // clamps values to [0,1)
 }
 
-float compare_texel(Texture2D<float> map, int map_size, float2 position, float z, float bias) {
+float compare_texel(Texture2DArray<float> map, int map_size, float2 position, float z, float bias, int layer) {
     if (position.x < 0 || position.x >= map_size || position.y < 0 || position.y >= map_size) return 1.0;
-    float stored = map.Load(int3(int2(position), 0));
+    float stored = map.Load(int4(int2(position), layer, 0));
     return (z - bias > stored) ? 0.0 : 1.0;
 }
 
-float visibility(Texture2D<float> map, ShadowView sv, float3 world_pos, uint2 pixel) {
+float visibility(Texture2DArray<float> map, ShadowView sv, float3 world_pos, uint2 pixel, int layer) {
 
     float3 dp_dx = ddx(world_pos);
     float3 dp_dy = ddy(world_pos);
@@ -95,7 +98,8 @@ float visibility(Texture2D<float> map, ShadowView sv, float3 world_pos, uint2 pi
     if (z < 0 || z > 1) return 1.0;
 
     float2 half_width = size * sv.map_size * res_factor; // texels
-    half_width = float2(max(half_width.x, min_size), max(half_width.y, min_size));
+    float2 texel_ratio = shadow_view[0].texel_size / sv.texel_size;
+    half_width = float2(max(half_width.x, min_size * texel_ratio.x), max(half_width.y, min_size * texel_ratio.y));
 
     int2 n;
     float area = 4 * half_width.x * half_width.y; // texels
@@ -123,8 +127,8 @@ float visibility(Texture2D<float> map, ShadowView sv, float3 world_pos, uint2 pi
             int k = i * n.y + j;
             float2 jitter = bool(use_jitter) ? float2(rand_pcg(pixel, k, 0), rand_pcg(pixel, k, 1)) : float2(0.5);
             float2 offset = -1 * half_width + (float2(i, j) + jitter) * cell;
-            float bias = lerp(biasA, biasB, rand_pcg(pixel, k, 2)) / sv.depth_range;
-            lit += compare_texel(map, sv.map_size, center + offset, z, bias);
+            float bias = (lerp(biasA, biasB, rand_pcg(pixel, k, 2)) * sv.texel_size.x / shadow_view[0].texel_size.x ) / sv.depth_range;
+            lit += compare_texel(map, sv.map_size, center + offset, z, bias, layer);
         }
     }
     return lit / (n.x * n.y);
@@ -138,8 +142,19 @@ float4 fragment_main(VertexOutput input) : SV_Target {
     float3 l = normalize(light_dir);
     float3 v = normalize(camera_position - input.world_position);
     float3 Kd = Kd_texture.Sample(Kd_sampler, input.uv).rgb;
+    float camera_depth = dot((input.world_position - camera_position), camera_forward);
+    int cascade = num_cascades-1;
+    for(int i = num_cascades - 1; i>=0; i--) {
+        if(camera_depth < shadow_far[i]) {
+            cascade = i;
+        }
+    }
 
-    float vis = visibility(shadow_map, shadow_view, input.world_position, uint2(input.position.xy));
+    float vis = visibility(shadow_map, shadow_view[cascade], input.world_position, uint2(input.position.xy), cascade);
+
+    if(camera_depth > shadow_far[num_cascades-1]) {
+        vis = 1.0;
+    }
 
     float n_l = dot(n,l);
     float3 amb = 0.2 * Kd;
@@ -151,6 +166,22 @@ float4 fragment_main(VertexOutput input) : SV_Target {
         spec = Ks * light_color * pow(max(0, dot(r,v)),exponent);
     }
     float4 color = float4(amb + vis * (d + spec), 1);
+
+    float3 red = float3(1.0, 0.6, 0.6);
+    float3 green = float3(0.6, 1.0, 0.6);
+    float3 blue = float3(0.6, 0.6, 1.0);
+    if(tint != 0) {
+        if(cascade == 0){
+            color.rgb*=red;
+        }
+        else if (cascade == 1) {
+            color.rgb*= green;
+        }
+        else if (cascade == 2) {
+            color.rgb*= blue;
+        }
+        
+    }
 
     return color;
 }

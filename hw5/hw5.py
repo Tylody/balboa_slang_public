@@ -195,6 +195,7 @@ def hw5(args):
     num_samples = 16
     min_samples = 2
     use_jitter = 1
+    debug_tint = 0
     num_cascades = 3
     shadow_far = 90
     shadow_near = 0.5
@@ -265,9 +266,13 @@ def hw5(args):
         width=map_size,
         height=map_size,
         format=spy.Format.d32_float,
-        usage=spy.TextureUsage.depth_stencil | spy.TextureUsage.shader_resource | spy.TextureUsage.copy_source
+        usage=spy.TextureUsage.depth_stencil | spy.TextureUsage.shader_resource | spy.TextureUsage.copy_source,
+        type = spy.TextureType.texture_2d_array,
+        array_length = num_cascades
     )
-    shadow_depth_view = shadow_depth_image.create_view()
+    shadow_depth_list = []
+    for i in range(0, num_cascades):
+        shadow_depth_list.append(shadow_depth_image.create_view(layer = i, layer_count=1))
 
     pipeline = slang_device.create_render_pipeline(
         program=program,
@@ -323,14 +328,25 @@ def hw5(args):
         }),
     })
 
-    shadow_render_pass_desc = spy.RenderPassDesc({
-        'depth_stencil_attachment': spy.RenderPassDepthStencilAttachment({
-            'view': shadow_depth_view,
-            'depth_load_op': spy.LoadOp.clear,
-            'depth_store_op': spy.StoreOp.store,
-            'depth_clear_value': 1.0,
-        }),
-    })
+    # shadow_render_pass_desc = spy.RenderPassDesc({
+    #     'depth_stencil_attachment': spy.RenderPassDepthStencilAttachment({
+    #         'view': shadow_depth_view,
+    #         'depth_load_op': spy.LoadOp.clear,
+    #         'depth_store_op': spy.StoreOp.store,
+    #         'depth_clear_value': 1.0,
+    #     }),
+    # })
+    shadow_render_pass_desc = []
+    for i in range(0, num_cascades):
+        shadow_render_pass_desc.append(spy.RenderPassDesc({
+                'depth_stencil_attachment': spy.RenderPassDepthStencilAttachment({
+                    'view': shadow_depth_list[i],
+                    'depth_load_op': spy.LoadOp.clear,
+                    'depth_store_op': spy.StoreOp.store,
+                    'depth_clear_value': 1.0,
+                }),
+            })
+        )
 
     clip_projection = np.array([
         [1 / (camera.s * a), 0, 0, 0],
@@ -348,8 +364,8 @@ def hw5(args):
 
     Kd_sampler = slang_device.create_sampler()
 
-    def render_depth_map(command_encoder, shadow_view,model_matrices):
-        render_pass = command_encoder.begin_render_pass(shadow_render_pass_desc)
+    def render_depth_map(command_encoder, shadow_view, model_matrices, pass_desc):
+        render_pass = command_encoder.begin_render_pass(pass_desc)
         for mesh, gpu_mesh, M in zip(scene.meshes, gpu_meshes, model_matrices):
             cursor = spy.ShaderCursor(render_pass.bind_pipeline(shadow_pipeline))
 
@@ -390,16 +406,17 @@ def hw5(args):
 
         # corners = slice_corners(cam_to_world, camera.s, a, splits[0], splits[1])
         # print(corners)
-        # shadow_views = []
-        # for i in range(num_cascades):
-        #     corners = slice_corners(cam_to_world, camera.s, a, splits[i], splits[i+1])
-        #     view_i = make_shadow_view(scene.light_dir, corners, map_size, points)
-        #     shadow_views.append(view_i)
-        #     print(shadow_views[i].texel_size)
+        shadow_views = []
+        for i in range(num_cascades):
+            corners = slice_corners(cam_to_world, camera.s, a, splits[i], splits[i+1])
+            view_i = make_shadow_view(scene.light_dir, corners, map_size, points)
+            shadow_views.append(view_i)
+            # print(shadow_views[i].texel_size)
         
-        shadow_view = make_shadow_view(scene.light_dir, points, map_size, points)
+        # shadow_view = make_shadow_view(scene.light_dir, points, map_size, points)
         # print(shadow_view.texel_size)
-        render_depth_map(command_encoder, shadow_view, model_matrices)
+        for i in range(0, num_cascades):
+            render_depth_map(command_encoder, shadow_views[i], model_matrices, shadow_render_pass_desc[i])
 
         render_pass = command_encoder.begin_render_pass(render_pass_desc)
 
@@ -433,19 +450,26 @@ def hw5(args):
             cursor.find_field("Ks").write(spy.float3(mesh.material['Ks']))
             cursor.find_field("exponent").write(mesh.material['exponent'])
 
-            cursor.find_field("shadow_view").find_field("light_matrix").write(spy.float4x4(shadow_view.light_matrix))
-            cursor.find_field("shadow_view").find_field("map_size").write(int(shadow_view.map_size))
-            cursor.find_field("shadow_view").find_field("depth_range").write(float(shadow_view.depth_range))
-            cursor.find_field("shadow_view").find_field("texel_size").write(spy.float2(shadow_view.texel_size))
+
+            for i in range(num_cascades):
+                cursor.find_field("shadow_view").find_element(i).find_field("light_matrix").write(spy.float4x4(shadow_views[i].light_matrix))
+                cursor.find_field("shadow_view").find_element(i).find_field("map_size").write(int(shadow_views[i].map_size))
+                cursor.find_field("shadow_view").find_element(i).find_field("depth_range").write(float(shadow_views[i].depth_range))
+                cursor.find_field("shadow_view").find_element(i).find_field("texel_size").write(spy.float2(shadow_views[i].texel_size))
+                cursor.find_field("shadow_far").find_element(i).write(float(splits[i + 1]))
             cursor.find_field("shadow_map").write(shadow_depth_image)
             cursor.find_field("biasA").write(biasA)
             cursor.find_field("biasB").write(biasB)
             cursor.find_field("res_factor").write(res_factor)
             cursor.find_field("min_size").write(min_size)
             cursor.find_field("use_jitter").write(use_jitter)
+            cursor.find_field("tint").write(debug_tint)
             cursor.find_field("num_samples").write(num_samples)
             cursor.find_field("min_samples").write(min_samples)
 
+
+            cursor.find_field("camera_forward").write(
+                            spy.float3(-cam_to_world[:3, 2]))
 
             render_pass.set_render_state(gpu_mesh['render_state'])
             render_pass.draw_indexed(spy.DrawArguments({
@@ -476,14 +500,15 @@ def hw5(args):
         )
         image.save_png(args.output, color_image.to_numpy())
 
-        depth = shadow_depth_image.to_numpy()
-        print(depth.shape, depth.dtype, depth.min(), depth.max())
-        depth = np.squeeze(depth)
-        fg = depth < 1 # boolean mask index of visible
-        gray = np.ones((map_size, map_size))
-        low, high = depth[fg].min(), depth[fg].max()
-        gray[fg] = 0.8 * (depth[fg] - low) / (high - low)
-        depth_map = np.array(gray * 255,dtype=np.uint8)
+        for i in range(num_cascades):
+            depth = shadow_depth_image.to_numpy(layer = i)
+            print(depth.shape, depth.dtype, depth.min(), depth.max())
+            depth = np.squeeze(depth)
+            fg = depth < 1 # boolean mask index of visible
+            gray = np.ones((map_size, map_size))
+            low, high = depth[fg].min(), depth[fg].max()
+            gray[fg] = 0.8 * (depth[fg] - low) / (high - low)
+            depth_map = np.array(gray * 255,dtype=np.uint8)
 
-        Image.fromarray(depth_map).save(os.path.splitext(args.output)[0] + "_depth.png")
+            Image.fromarray(depth_map).save(os.path.splitext(args.output)[0] + "_depth" + str(i) + ".png")
 
