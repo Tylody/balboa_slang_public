@@ -121,9 +121,9 @@ def make_shadow_view(light_dir, points_covered, S):
     pts = np.column_stack((points_covered,[1]*len(points_covered)))
     light_view_points = pts @ np.transpose(light_view)
 
-    l,r = min(light_view_points[:,0]), max(light_view_points[:,0])
-    b,t = min(light_view_points[:,1]), max(light_view_points[:,1])
-    n,f = min(-1 * light_view_points[:,2]), max(-1 * light_view_points[:,2])
+    l,r = (light_view_points[:,0]).min(), (light_view_points[:,0]).max()
+    b,t = (light_view_points[:,1]).min(), (light_view_points[:,1]).max()
+    n,f = (-1 * light_view_points[:,2]).min(), (-1 * light_view_points[:,2]).max()
 
     # widen range slightly
     def widen(a,b):
@@ -151,7 +151,7 @@ def hw5(args):
 
     depth_program = slang_device.load_program(
         "hw5/hw5.slang",
-        ["depth_vertex_main"]
+        ["depth_vertex_main", "depth_fragment_main"]
     )
 
     scene = hw2_scene.parse_scene(args.scene)
@@ -312,15 +312,18 @@ def hw5(args):
         for mesh in scene.meshes
     ]
 
-    Kd_sampler = slang_device.create_sampler()
+    Kd_sampler = slang_device.create_sampler(min_filter=spy.TextureFilteringMode.point,mag_filter=spy.TextureFilteringMode.point)
 
     def render_depth_map(command_encoder, shadow_view,model_matrices):
         render_pass = command_encoder.begin_render_pass(shadow_render_pass_desc)
-        for mesh, gpu_mesh, M in zip(scene.meshes, gpu_meshes, model_matrices):
+        for mesh, gpu_mesh, M, Kd in zip(scene.meshes, gpu_meshes, model_matrices, Kd_textures):
             cursor = spy.ShaderCursor(render_pass.bind_pipeline(shadow_pipeline))
 
             cursor.find_field("vertices").write(gpu_mesh['vertices'])
             cursor.find_field("light_MVP").write(spy.float4x4(shadow_view.light_matrix @ M))
+            cursor.find_field("Kd_texture").write(Kd)
+            cursor.find_field("Kd_sampler").write(Kd_sampler)
+            cursor.find_field("vertex_uvs").write(gpu_mesh['vertex_uvs'])
 
             render_pass.set_render_state(gpu_mesh['shadow_render_state'])
             render_pass.draw_indexed(spy.DrawArguments({

@@ -13,3 +13,9 @@ outputs/
 
 latex.out/
 pdf/
+# local model sources and bias test renders
+models/
+bias/
+
+# Mojang textures: not redistributed
+scenes/final/mojang_textures/

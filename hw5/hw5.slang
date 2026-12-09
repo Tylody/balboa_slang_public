@@ -24,6 +24,11 @@ struct ShadowView {
     uint map_size;
     float depth_range;
     float2 texel_size;
+};
+
+struct DepthOutput {
+    float4 position : SV_Position;
+    float2 uv : TEXCOORD0;
 }
 
 uniform ShadowView shadow_view;
@@ -139,6 +144,10 @@ float4 fragment_main(VertexOutput input) : SV_Target {
     float3 v = normalize(camera_position - input.world_position);
     float3 Kd = Kd_texture.Sample(Kd_sampler, input.uv).rgb;
 
+    float4 texel = Kd_texture.Sample(Kd_sampler, input.uv);
+    if (texel.w < 0.5) discard;
+
+
     float vis = visibility(shadow_map, shadow_view, input.world_position, uint2(input.position.xy));
 
     float n_l = dot(n,l);
@@ -156,7 +165,12 @@ float4 fragment_main(VertexOutput input) : SV_Target {
 }
 
 [shader("vertex")]
-float4 depth_vertex_main(uint vid : SV_VertexID) : SV_Position {
+DepthOutput depth_vertex_main(uint vid : SV_VertexID) {
     float4 p = mul(light_MVP, float4(vertices[vid],1.0));
-    return p;
+    return DepthOutput(p,vertex_uvs[vid]);
+}
+
+[shader("fragment")]
+void depth_fragment_main(DepthOutput input) {
+    if ((Kd_texture.Sample(Kd_sampler, input.uv)).w < 0.5) discard;
 }
